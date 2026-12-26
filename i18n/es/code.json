@@ -1,0 +1,9 @@
+{
+  "theme.SearchBar.label": { "message": "Buscar" },
+  "theme.SearchBar.noResultsText": { "message": "Sin resultados" },
+  "theme.SearchBar.seeAll": { "message": "Ver los {count} resultados" },
+  "theme.SearchPage.existingResultsTitle": { "message": "Resultados para «{query}»" },
+  "theme.SearchPage.emptyResultsTitle": { "message": "Buscar en el libro" },
+  "theme.SearchPage.noResultsText": { "message": "No se encontraron páginas" },
+  "theme.SearchPage.documentsFound.plurals": { "message": "Una página encontrada|{count} páginas encontradas" }
+}

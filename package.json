@@ -1,0 +1,28 @@
+{
+  "name": "calculo-cn-interactivo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Notas interactivas de Cálculo para Ciencias Naturales, con R ejecutable en el navegador",
+  "scripts": {
+    "preparar": "node scripts/copiar-webr.mjs",
+    "start": "npm run preparar && docusaurus start",
+    "build": "npm run preparar && docusaurus build",
+    "test": "node scripts/probar-codigo-r.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "katex": "^0.16.22",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "webr": "0.6.1"
+  },
+  "browserslist": { "production": [">0.5%", "not dead"], "development": ["last 1 chrome version"] },
+  "engines": { "node": ">=20" }
+}
