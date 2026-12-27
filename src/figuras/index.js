@@ -114,4 +114,130 @@ const oral = {
   },
 };
 
-export default { area, direcciones, enfriamiento, casos, oral };
+const PI = Math.PI;
+const punto = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const norma = (a) => sqrt(punto(a, a));
+
+const vectores = {
+  titulo: 'Operaciones con dos vectores del plano',
+  control: { etiqueta: 'Ángulo de v', unidad: 'grados', min: 0, max: 360, paso: 5, inicial: 120 },
+  dibujar(p, valor) {
+    const u = [4, 0];
+    const t = (valor ?? 60) * (PI / 180);
+    const v = [3 * cos(t), 3 * sin(t)];
+    const s = [u[0] + v[0], u[1] + v[1]];
+    const par = (a) => `(${r2(a[0])}, ${r2(a[1])})`;
+    const O = [0, 0];
+    // Los rangos conservan la misma escala en ambos ejes.
+    const base = { x: [-3.6, 7.4], y: [-3.2, 3.49], ejeX: 'x', ejeY: 'y', descripcion: `Vectores u = ${par(u)} y v = ${par(v)}` };
+    const fu = { de: O, a: u, texto: 'u', lado: -1 };
+    const fv = { de: O, a: v, color: 'c2', texto: 'v' };
+    if (p === 0) return { ...base, flechas: [fu, fv], datos: [['Norma de u', 4], ['Norma de v', 3]] };
+    if (p === 1) return { ...base, descripcion: 'El vector u y el vector 1.4 u, en la misma dirección', flechas: [{ de: O, a: [5.6, 0], color: 'c3' }, fu], puntos: [{ x: 5.6, y: 0, texto: '1.4 u', dx: 4, dy: -12 }], datos: [['u', par(u)], ['1.4 u', '(5.6, 0)'], ['Norma de 1.4 u', 5.6]] };
+    const suma = [fu, fv, { de: u, a: s, color: 'c2', tenue: true }, { de: v, a: s, tenue: true }, { de: O, a: s, color: 'c3', texto: 'u + v' }];
+    return { ...base, flechas: suma, datos: [['u + v', par(s)], ['Norma de u + v', r2(norma(s))], ...(p === 3 ? [['u · v', r2(punto(u, v))]] : [['Norma de u + norma de v', 7]])] };
+  },
+};
+
+const campana = (centro, ancho2, alto) => (l) => alto * exp(-((l - centro) ** 2) / ancho2);
+
+const espectros = {
+  titulo: 'Un espectro es un vector de absorbancias',
+  control: { etiqueta: 'Otra sustancia', unidad: '%', min: 0, max: 100, paso: 5, inicial: 20 },
+  dibujar(p, v) {
+    const patron = campana(265, 420, 0.8);
+    const otra = campana(290, 500, 0.75);
+    const c = (v ?? 0) / 100;
+    const muestra = [null, (l) => 0.5 * patron(l), otra, (l) => (1 - c) * patron(l) + c * otra(l)][p];
+    const nm = Array.from({ length: 21 }, (_, k) => 220 + 5 * k);
+    const base = { x: [220, 320], y: [0, 1], ejeX: 'Longitud de onda (nm)', ejeY: 'Absorbancia', descripcion: 'Espectro del patrón y de la muestra' };
+    const pat = { f: patron, nombre: 'Patrón' };
+    if (!muestra) return { ...base, curvas: [pat], puntos: nm.map((x) => ({ x, y: patron(x) })), datos: [['Componentes', nm.length], ['Separación', '5 nm']] };
+    const a = nm.map(patron); const b = nm.map(muestra);
+    return {
+      ...base, curvas: [pat, { f: muestra, color: 'c2', nombre: ['', 'Muestra diluida', 'Otra sustancia', 'Muestra contaminada'][p] }],
+      datos: [['Distancia', r2(norma(a.map((x, i) => x - b[i])))], ['Coseno', String(Number((punto(a, b) / norma(a) / norma(b)).toFixed(3)))]],
+    };
+  },
+};
+
+const producto = {
+  titulo: 'De la receta y el plan al pedido de materia prima',
+  dibujar(p) {
+    const G = [[250, 500], [100, 180], [5, 10]];
+    const Q = [[2, 1], [1, 3]];
+    const filas = ['Activo', 'Excipiente', 'Lubricante'];
+    const semanas = ['Sem. 1', 'Sem. 2'];
+    const paso = [null, [0, 0], [0, 1], [1, 0], null][p];
+    const hechas = [0, 1, 2, 3, 6][p];
+    const R = G.map((g, i) => Q[0].map((_, j) => (2 * i + j < hechas ? g[0] * Q[0][j] + g[1] * Q[1][j] : null)));
+    return {
+      matrices: [
+        { nombre: 'G: gramos por mil tabletas', datos: G, filas, columnas: ['T250', 'T500'], fila: paso?.[0] },
+        { nombre: 'Q: miles de tabletas', datos: Q, filas: ['T250', 'T500'], columnas: semanas, columna: paso?.[1] },
+        { nombre: 'GQ: gramos por semana', datos: R, filas, columnas: semanas, celda: paso },
+      ],
+      datos: [['Tamaños', '(3×2)(2×2) = 3×2']],
+    };
+  },
+};
+
+const rectas = {
+  titulo: 'Dos frascos de alcohol, dos condiciones',
+  control: { etiqueta: 'Concentración del segundo frasco', unidad: '%', min: 20, max: 80, paso: 5, inicial: 60 },
+  dibujar(p, v) {
+    const [c1, c2] = [[95, 50], [95, 50], [50, 50], [70, 70], [95, v ?? 60]][p];
+    const vol = { f: (x) => 500 - x, nombre: 'Volumen total' };
+    const alc = { f: (x) => (35000 - c1 * x) / c2, color: 'c2', nombre: 'Alcohol puro' };
+    const base = { x: [0, 750], y: [0, 750], ejeX: `x: frasco al ${c1} % (mL)`, ejeY: `y: frasco al ${c2} % (mL)`, descripcion: 'Rectas del volumen total y del alcohol puro' };
+    if (p === 0) return { ...base, curvas: [vol], datos: [['Ecuación', 'x + y = 500']] };
+    if (p === 2) return { ...base, curvas: [vol, alc], datos: [['Rectas', 'Paralelas'], ['Soluciones', 'Ninguna']] };
+    if (p === 3) return { ...base, curvas: [vol, alc], datos: [['Rectas', 'La misma'], ['Soluciones', 'Infinitas']] };
+    const x = (35000 - 500 * c2) / (c1 - c2) + 0;
+    const y = 500 - x;
+    const marco = p === 4 ? { x: [-400, 750], y: [0, 900], rectas: [{ x: 0 }] } : {};
+    return { ...base, ...marco, curvas: [vol, alc], puntos: [{ x, y, texto: `(${r2(x)}, ${r2(y)})` }], datos: [['x', `${r2(x)} mL`], ['y', `${r2(y)} mL`], ['¿Se puede preparar?', x >= 0 ? 'Sí' : 'No']] };
+  },
+};
+
+const gauss = {
+  titulo: 'Tres premezclas, 10 kg de producto',
+  dibujar(p) {
+    const pasos = [
+      { M: [[1, 1, 1, 10], [2, 5, 10, 45], [1, 3, 2, 18]], cambian: [] },
+      { M: [[1, 1, 1, 10], [0, 3, 8, 25], [0, 2, 1, 8]], cambian: [1, 2] },
+      { M: [[1, 1, 1, 10], [0, 1, 7, 17], [0, 2, 1, 8]], cambian: [1] },
+      { M: [[1, 0, -6, -7], [0, 1, 7, 17], [0, 0, -13, -26]], cambian: [0, 2] },
+      { M: [[1, 0, -6, -7], [0, 1, 7, 17], [0, 0, 1, 2]], cambian: [2] },
+      { M: [[1, 0, 0, 5], [0, 1, 0, 3], [0, 0, 1, 2]], cambian: [0, 1] },
+    ];
+    const { M, cambian } = pasos[p];
+    return {
+      matrices: [{ nombre: cambian.length ? 'Resaltadas: filas que cambiaron' : 'Matriz aumentada', datos: M, filas: ['F₁', 'F₂', 'F₃'], columnas: ['x', 'y', 'z', 'total'], corte: 3, marcadas: cambian }],
+      datos: [['Pivotes listos', [1, 1, 1, 2, 3, 3][p]]],
+    };
+  },
+};
+
+const mezcla = {
+  titulo: 'Paracetamol y cafeína en la misma celda',
+  control: { etiqueta: 'Cafeína', unidad: 'mg/L', min: 0, max: 15, paso: 1, inicial: 10 },
+  dibujar(p, v) {
+    const cafe = v ?? 5;
+    // Curvas ajustadas para coincidir con las absortividades del texto a 243 y 273 nm.
+    const P = campana(243, 900 / log(0.066 / 0.016), 12 * 0.066);
+    const C = campana(273, 900 / log(0.050 / 0.012), cafe * 0.050);
+    const S = (l) => P(l) + C(l);
+    const base = { x: [215, 305], y: [0, 1.2], ejeX: 'Longitud de onda (nm)', ejeY: 'Absorbancia', descripcion: 'Espectros del paracetamol, de la cafeína y de su mezcla' };
+    const a = { f: P, nombre: 'Paracetamol', tenue: p > 1 };
+    const b = { f: C, nombre: 'Cafeína', color: 'c2', tenue: p > 1 };
+    const s = { f: S, nombre: 'Mezcla', color: 'c3' };
+    const f3 = (y) => y.toFixed(3);
+    if (p === 0) return { ...base, curvas: [a], datos: [['A a 243 nm', f3(P(243))], ['A a 273 nm', f3(P(273))]] };
+    if (p === 1) return { ...base, curvas: [a, b], datos: [['Cafeína a 243 nm', f3(C(243))], ['Cafeína a 273 nm', f3(C(273))]] };
+    if (p === 2) return { ...base, curvas: [a, b, s], datos: [['Se observa', 'solo la suma']] };
+    return { ...base, curvas: [a, b, s], rectas: [{ x: 243 }, { x: 273 }], puntos: [{ x: 243, y: S(243), dy: -12 }, { x: 273, y: S(273), dy: -12 }], datos: [['Paracetamol', '12 mg/L'], ['Cafeína', `${cafe} mg/L`], ['A a 243 nm', f3(S(243))], ['A a 273 nm', f3(S(273))]] };
+  },
+};
+
+export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla };

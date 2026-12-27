@@ -14,6 +14,19 @@ export default {
         'capitulo-1/aplicaciones-segundo-orden',
       ],
     },
+    {
+      type: 'category',
+      label: '2. Vectores, matrices y sistemas',
+      collapsed: false,
+      link: { type: 'doc', id: 'capitulo-2/index' },
+      items: [
+        'capitulo-2/vectores',
+        'capitulo-2/aplicaciones-vectores',
+        'capitulo-2/matrices',
+        'capitulo-2/sistemas-gauss-jordan',
+        'capitulo-2/aplicaciones-matrices',
+      ],
+    },
     { type: 'category', label: 'Apéndices', items: ['apendices/r-basico', 'apendices/funciones-en-r'] },
   ],
 };

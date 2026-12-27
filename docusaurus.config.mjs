@@ -38,6 +38,7 @@ export default {
       logo: { alt: '', src: 'img/icono.svg' },
       items: [
         { to: '/capitulo-1/', label: 'Capítulo 1', position: 'left' },
+        { to: '/capitulo-2/', label: 'Capítulo 2', position: 'left' },
         { to: '/apendices/r-basico/', label: 'R básico', position: 'left' },
         { href: 'https://github.com/marlongv098/calculo-cn-interactivo', label: 'GitHub', position: 'right' },
       ],

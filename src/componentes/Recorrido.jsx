@@ -2,6 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import katex from 'katex';
 import figuras from '@site/src/figuras';
 import Figura from './Figura';
+import Matrices from './Matrices';
 
 const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -41,7 +42,7 @@ export default function Recorrido({ figura, texto }) {
     <section className="recorrido" aria-label={`Explicación por pasos: ${def.titulo}`}>
       <div className="recorrido-figura">
         <p className="recorrido-nombre">{def.titulo}</p>
-        <Figura {...dibujo} />
+        {dibujo.matrices ? <Matrices matrices={dibujo.matrices} /> : <Figura {...dibujo} />}
         {conControl && (
           <div className="recorrido-control">
             <label htmlFor={id}>{def.control.etiqueta} = <strong>{valor}</strong> {def.control.unidad}</label>

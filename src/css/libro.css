@@ -22,6 +22,7 @@
   --libro-suave: #51645d;
   --libro-c1: #0f6b5c;
   --libro-c2: #b4570b;
+  --libro-c3: #4b5fa8;
   --libro-error: #a4262c;
 }
 [data-theme='dark'] {
@@ -41,6 +42,7 @@
   --libro-suave: #a5b7b0;
   --libro-c1: #5cc9b1;
   --libro-c2: #f0a75a;
+  --libro-c3: #a3b4f2;
   --libro-error: #ff9a94;
 }
 
@@ -118,6 +120,7 @@ ol.recorrido-linea > li { flex: 1; margin: 0; position: relative; }
 .figura .curva { fill: none; stroke-width: 3; stroke-linejoin: round; }
 .figura .curva.c1 { stroke: var(--libro-c1); }
 .figura .curva.c2 { stroke: var(--libro-c2); stroke-dasharray: 7 5; }
+.figura .curva.c3 { stroke: var(--libro-c3); }
 .figura .curva.tenue { opacity: 0.4; }
 .figura .punto { stroke: var(--libro-panel); stroke-width: 2; fill: var(--libro-c2); }
 .figura .barra { fill: var(--libro-c2); fill-opacity: 0.25; stroke: var(--libro-c2); stroke-width: 1; }
@@ -126,7 +129,29 @@ ol.recorrido-linea > li { flex: 1; margin: 0; position: relative; }
 .figura figcaption { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.88rem; color: var(--libro-suave); padding-left: 0.5rem; }
 .figura figcaption i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--libro-c1); vertical-align: middle; margin-right: 0.4rem; }
 .figura figcaption i.tenue { opacity: 0.4; }
+.figura figcaption i.c3 { border-color: var(--libro-c3); }
 .figura figcaption i.c2 { border-top-style: dashed; border-color: var(--libro-c2); }
+
+.figura .flecha line { stroke-width: 3.5; }
+.figura .flecha.c1 { stroke: var(--libro-c1); fill: var(--libro-c1); }
+.figura .flecha.c2 { stroke: var(--libro-c2); fill: var(--libro-c2); }
+.figura .flecha.c3 { stroke: var(--libro-c3); fill: var(--libro-c3); }
+.figura .flecha path { stroke: none; }
+.figura .flecha.tenue line { stroke-dasharray: 4 5; stroke-width: 2.5; }
+.figura .flecha.tenue { opacity: 0.6; }
+
+/* Matrices de los recorridos */
+.matrices { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; padding: 0.6rem 0 1rem; }
+.matriz .matriz-nombre { margin: 0 0 0.3rem; font-size: 0.9rem; color: var(--libro-suave); }
+.matriz table { display: table; border-collapse: separate; border-spacing: 0; margin: 0; font-variant-numeric: tabular-nums; }
+.matriz table :is(thead tr, tbody tr, tr:nth-child(2n)) { border: 0; background: none; }
+.matriz :is(td, th) { border: 0; }
+.matriz th { font-weight: 400; font-size: 0.85rem; color: var(--libro-suave); padding: 0.2rem 0.6rem; text-align: right; }
+.matriz td { min-width: 3.1rem; height: 2.6rem; padding: 0.2rem 0.6rem; text-align: right; font-size: 1.1rem; }
+.matriz tbody .primera { border-left: 2px solid var(--libro-tinta); }
+.matriz tbody .ultima { border-right: 2px solid var(--libro-tinta); }
+.matriz tbody .corte { border-left: 1px solid var(--libro-suave); }
+.matriz td.activa { background: color-mix(in srgb, var(--libro-c2) 20%, transparent); font-weight: 700; }
 
 @media (max-width: 996px) {
   .recorrido { grid-template-columns: minmax(0, 1fr); }

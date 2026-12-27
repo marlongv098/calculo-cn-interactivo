@@ -26,6 +26,9 @@ for (const p of paginas) {
     try {
       if (paquetes.length) await R.installPackages(paquetes, { quiet: true, repos: ['https://repo.r-wasm.org/', 'https://cran.r-universe.dev/'] });
       const r = await refugio.captureR(codigo, { withAutoprint: true, captureStreams: true, captureConditions: false, captureGraphics: false, env: R.objs.globalEnv });
+      // captureR no lanza los errores de la celda: los escribe en la salida.
+      const error = r.output.find((o) => o.type === 'stderr' && /^Error/.test(o.data));
+      if (error) throw new Error(error.data);
       if (verTodo) console.log(`--- ${p} #${i + 1}\n${r.output.map((o) => o.data).join('\n')}`);
     } catch (e) {
       fallas += 1;

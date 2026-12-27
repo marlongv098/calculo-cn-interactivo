@@ -5,7 +5,7 @@ const W = 560;
 const H = 360;
 const M = { i: 54, d: 16, a: 16, b: 46 };
 
-export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], descripcion }) {
+export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], flechas = [], descripcion }) {
   const px = (v) => M.i + ((v - x[0]) / (x[1] - x[0])) * (W - M.i - M.d);
   const py = (v) => H - M.b - ((v - y[0]) / (y[1] - y[0])) * (H - M.a - M.b);
   const f2 = (n) => n.toFixed(1);
@@ -31,7 +31,7 @@ export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barr
         {marcas(y).map((v) => (
           <g key={v}><line className="rejilla" x1={M.i} x2={W - M.d} y1={py(v)} y2={py(v)} /><text className="marca" x={M.i - 8} y={py(v) + 4} textAnchor="end">{String(v).replace('-', '−')}</text></g>
         ))}
-        {marcas(x).map((v) => <text key={v} className="marca" x={px(v)} y={H - M.b + 18} textAnchor="middle">{v}</text>)}
+        {marcas(x).map((v) => <text key={v} className="marca" x={px(v)} y={H - M.b + 18} textAnchor="middle">{String(v).replace('-', '−')}</text>)}
         <g clipPath="url(#marco-figura)">
           {areas.map((a, k) => (
             <path key={k} className={`area ${a.color || 'c1'}`} d={`${trazo([[a.de, 0], ...muestra(a.f, a.de, a.hasta), [a.hasta, 0]])}Z`} />
@@ -45,6 +45,22 @@ export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barr
         </g>
         <line className="eje" x1={M.i} x2={W - M.d} y1={py(cero)} y2={py(cero)} />
         <line className="eje" x1={M.i} x2={M.i} y1={M.a} y2={H - M.b} />
+        {flechas.map((v, k) => {
+          // La punta se dibuja a mano para que herede el color en ambos temas.
+          const [x1, y1, x2, y2] = [px(v.de[0]), py(v.de[1]), px(v.a[0]), py(v.a[1])];
+          const largo = Math.hypot(x2 - x1, y2 - y1);
+          if (largo < 1) return null;
+          const [ux, uy] = [(x2 - x1) / largo, (y2 - y1) / largo];
+          const [bx, by] = [x2 - 13 * ux, y2 - 13 * uy];
+          const lado = v.lado ?? 1;
+          return (
+            <g key={k} className={`flecha ${v.color || 'c1'} ${v.tenue ? 'tenue' : ''}`}>
+              <line x1={x1} y1={y1} x2={bx} y2={by} />
+              <path d={`M${f2(x2)} ${f2(y2)}L${f2(bx - 6 * uy)} ${f2(by + 6 * ux)}L${f2(bx + 6 * uy)} ${f2(by - 6 * ux)}Z`} />
+              {v.texto && <text className="rotulo-punto" x={(x1 + x2) / 2 + 16 * lado * uy} y={(y1 + y2) / 2 - 16 * lado * ux + 5} textAnchor="middle">{v.texto}</text>}
+            </g>
+          );
+        })}
         {puntos.map((p, k) => (
           <g key={k}><circle className={`punto ${p.color || 'c2'}`} cx={px(p.x)} cy={py(p.y)} r="5" />
             {p.texto && <text className="rotulo-punto" x={px(p.x) + (p.dx ?? 9)} y={py(p.y) + (p.dy ?? -9)} textAnchor={p.ancla || 'start'}>{p.texto}</text>}</g>

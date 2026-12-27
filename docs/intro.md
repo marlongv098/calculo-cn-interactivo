@@ -23,15 +23,23 @@ La derivada describe la rapidez con que algo cambia. La integral acumula ese cam
 | Vigencia de un radiofármaco | Actividad | Decaimiento radiactivo |
 | Absorción de una tableta | Concentración que sube y luego baja | Ecuación de segundo orden |
 
-## Qué vas a lograr en el capítulo 1
+## Los capítulos
 
-Al terminar podrás:
+El **[capítulo 1](capitulo-1/index.md)** sigue una cantidad en el tiempo, con integrales y ecuaciones diferenciales. El **[capítulo 2](capitulo-2/index.md)** trabaja con muchas cantidades a la vez, con vectores, matrices y sistemas: comparar espectros, planear un pedido de materia prima o separar los fármacos de una mezcla.
+
+Al terminar el capítulo 1 podrás:
 
 1. Elegir y aplicar una técnica de integración: sustitución, partes o fracciones parciales.
 2. Resolver ecuaciones diferenciales de primer orden separables y lineales.
 3. Modelar enfriamiento, mezclas y decaimiento radiactivo, e interpretar el resultado con sus unidades.
 4. Resolver ecuaciones homogéneas de segundo orden en sus tres casos.
 5. Usar R para calcular, graficar y verificar cada solución.
+
+Al terminar el capítulo 2 podrás:
+
+1. Operar con vectores y usar distancias y ángulos para comparar datos.
+2. Multiplicar matrices y reconocer cuándo existe la inversa.
+3. Resolver sistemas con Gauss-Jordan e interpretar si tienen una, ninguna o infinitas soluciones.
 
 ## Cómo usar estas notas
 
@@ -61,4 +69,4 @@ Necesitas derivar funciones básicas, manejar exponenciales y logaritmos, y leer
 Las dosis y constantes de estas notas se eligieron para que las cuentas sean claras. No deben usarse para decisiones clínicas.
 :::
 
-[Empezar el capítulo 1](capitulo-1/index.md)
+[Empezar el capítulo 1](capitulo-1/index.md) · [Ir al capítulo 2](capitulo-2/index.md)
