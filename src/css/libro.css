@@ -140,6 +140,16 @@ ol.recorrido-linea > li { flex: 1; margin: 0; position: relative; }
 .figura .flecha.tenue line { stroke-dasharray: 4 5; stroke-width: 2.5; }
 .figura .flecha.tenue { opacity: 0.6; }
 
+/* Superficies en 3D */
+.superficie .cara { stroke-width: 0.6; stroke-linejoin: round; }
+.superficie .cara.c1 { --tono: var(--libro-c1); }
+.superficie .cara.c3 { --tono: var(--libro-c3); fill-opacity: 0.55; stroke-opacity: 0.4; }
+.superficie .cara { fill: color-mix(in srgb, var(--tono) var(--mezcla), var(--libro-fondo)); stroke: color-mix(in srgb, var(--tono) 85%, var(--libro-fondo)); }
+.superficie .traza { fill: none; stroke-width: 4; stroke-linecap: round; }
+.superficie .traza.c2 { stroke: var(--libro-c2); }
+.superficie .traza.c3 { stroke: var(--libro-c3); }
+.superficie .eje3 { stroke: var(--libro-tinta); stroke-width: 1.4; }
+
 /* Matrices de los recorridos */
 .matrices { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; padding: 0.6rem 0 1rem; }
 .matriz .matriz-nombre { margin: 0 0 0.3rem; font-size: 0.9rem; color: var(--libro-suave); }

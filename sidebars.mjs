@@ -27,6 +27,24 @@ export default {
         'capitulo-2/aplicaciones-matrices',
       ],
     },
+    {
+      type: 'category',
+      label: '3. Funciones de varias variables',
+      collapsed: false,
+      link: { type: 'doc', id: 'capitulo-3/index' },
+      items: [
+        'capitulo-3/funciones-varias-variables',
+        'capitulo-3/derivadas-varias-variables',
+        'capitulo-3/cuadricas',
+        {
+          type: 'category',
+          label: '3.4 Optimización',
+          collapsed: false,
+          link: { type: 'doc', id: 'capitulo-3/optimizacion/index' },
+          items: ['capitulo-3/optimizacion/extremos-relativos', 'capitulo-3/optimizacion/multiplicadores-lagrange'],
+        },
+      ],
+    },
     { type: 'category', label: 'Apéndices', items: ['apendices/r-basico', 'apendices/funciones-en-r'] },
   ],
 };

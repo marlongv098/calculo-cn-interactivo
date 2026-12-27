@@ -5,7 +5,7 @@ const W = 560;
 const H = 360;
 const M = { i: 54, d: 16, a: 16, b: 46 };
 
-export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], flechas = [], descripcion }) {
+export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], flechas = [], trazos = [], descripcion }) {
   const px = (v) => M.i + ((v - x[0]) / (x[1] - x[0])) * (W - M.i - M.d);
   const py = (v) => H - M.b - ((v - y[0]) / (y[1] - y[0])) * (H - M.a - M.b);
   const f2 = (n) => n.toFixed(1);
@@ -41,6 +41,7 @@ export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barr
             ? <line key={k} className="guia" x1={M.i} x2={W - M.d} y1={py(r.y)} y2={py(r.y)} />
             : <line key={k} className="guia" x1={px(r.x)} x2={px(r.x)} y1={M.a} y2={H - M.b} />))}
           {segmentos.map((s, k) => <line key={k} className="pendiente" x1={px(s[0])} y1={py(s[1])} x2={px(s[2])} y2={py(s[3])} />)}
+          {trazos.map((c, k) => <path key={k} className={`curva ${c.color || 'c1'} ${c.tenue ? 'tenue' : ''}`} d={trazo(c.puntos)} />)}
           {curvas.map((c, k) => <path key={k} className={`curva ${c.color || 'c1'} ${c.tenue ? 'tenue' : ''}`} d={trazo(muestra(c.f, c.de, c.hasta))} />)}
         </g>
         <line className="eje" x1={M.i} x2={W - M.d} y1={py(cero)} y2={py(cero)} />
@@ -57,7 +58,7 @@ export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barr
             <g key={k} className={`flecha ${v.color || 'c1'} ${v.tenue ? 'tenue' : ''}`}>
               <line x1={x1} y1={y1} x2={bx} y2={by} />
               <path d={`M${f2(x2)} ${f2(y2)}L${f2(bx - 6 * uy)} ${f2(by + 6 * ux)}L${f2(bx + 6 * uy)} ${f2(by - 6 * ux)}Z`} />
-              {v.texto && <text className="rotulo-punto" x={(x1 + x2) / 2 + 16 * lado * uy} y={(y1 + y2) / 2 - 16 * lado * ux + 5} textAnchor="middle">{v.texto}</text>}
+              {v.texto && <text className="rotulo-punto" x={v.punta ? x2 + 16 * ux : (x1 + x2) / 2 + 16 * lado * uy} y={v.punta ? y2 + 14 * uy + 4 : (y1 + y2) / 2 - 16 * lado * ux + 5} textAnchor="middle">{v.texto}</text>}
             </g>
           );
         })}

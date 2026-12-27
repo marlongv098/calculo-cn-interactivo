@@ -15,7 +15,7 @@ El contenido está en `docs/`, en archivos `.md`. Cada cambio en la rama `main` 
 | ` ```recorrido nombre ` | Explicación por pasos. Cada `## título` es un paso |
 
 - Las ecuaciones en bloque llevan `$$` en su propia línea, antes y después.
-- Las figuras de los recorridos están en `src/figuras/index.js`.
+- Las figuras de los recorridos están en `src/figuras/index.js`. Cada paso puede dibujar una gráfica, matrices o una superficie en 3D.
 - Las respuestas de `comprobar()` están en `static/r/ayudas.R`.
 
 ## Trabajar en tu computador

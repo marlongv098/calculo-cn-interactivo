@@ -25,7 +25,7 @@ La derivada describe la rapidez con que algo cambia. La integral acumula ese cam
 
 ## Los capítulos
 
-El **[capítulo 1](capitulo-1/index.md)** sigue una cantidad en el tiempo, con integrales y ecuaciones diferenciales. El **[capítulo 2](capitulo-2/index.md)** trabaja con muchas cantidades a la vez, con vectores, matrices y sistemas: comparar espectros, planear un pedido de materia prima o separar los fármacos de una mezcla.
+El **[capítulo 1](capitulo-1/index.md)** sigue una cantidad en el tiempo, con integrales y ecuaciones diferenciales. El **[capítulo 2](capitulo-2/index.md)** trabaja con muchas cantidades a la vez, con vectores, matrices y sistemas: comparar espectros, planear un pedido de materia prima o separar los fármacos de una mezcla. El **[capítulo 3](capitulo-3/index.md)** estudia cantidades que dependen de varias variables y busca la mejor combinación: la temperatura y el pH de mayor rendimiento, o el envase con menos material.
 
 Al terminar el capítulo 1 podrás:
 
@@ -40,6 +40,12 @@ Al terminar el capítulo 2 podrás:
 1. Operar con vectores y usar distancias y ángulos para comparar datos.
 2. Multiplicar matrices y reconocer cuándo existe la inversa.
 3. Resolver sistemas con Gauss-Jordan e interpretar si tienen una, ninguna o infinitas soluciones.
+
+Al terminar el capítulo 3 podrás:
+
+1. Interpretar superficies, curvas de nivel, derivadas parciales y gradientes.
+2. Reconocer las superficies cuádricas por sus trazas.
+3. Optimizar con puntos críticos y con multiplicadores de Lagrange.
 
 ## Cómo usar estas notas
 
@@ -69,4 +75,4 @@ Necesitas derivar funciones básicas, manejar exponenciales y logaritmos, y leer
 Las dosis y constantes de estas notas se eligieron para que las cuentas sean claras. No deben usarse para decisiones clínicas.
 :::
 
-[Empezar el capítulo 1](capitulo-1/index.md) · [Ir al capítulo 2](capitulo-2/index.md)
+[Empezar el capítulo 1](capitulo-1/index.md) · [Ir al capítulo 2](capitulo-2/index.md) · [Ir al capítulo 3](capitulo-3/index.md)

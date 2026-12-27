@@ -240,4 +240,161 @@ const mezcla = {
   },
 };
 
-export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla };
+// ---------- Capítulo 3 ----------
+const niveles = {
+  titulo: 'Superficie corporal según peso y estatura',
+  control: { etiqueta: 'Peso', unidad: 'kg', min: 40, max: 110, paso: 5, inicial: 75 },
+  dibujar(p, v) {
+    const S = (w, h) => sqrt((w * h) / 3600);
+    const w = v ?? 60;
+    const nivel = (c, extra) => ({ f: (x) => (3600 * c * c) / x, ...extra });
+    const base = { x: [40, 110], y: [140, 200], ejeX: 'Peso (kg)', ejeY: 'Estatura (cm)', descripcion: 'Plano de peso y estatura con curvas de igual superficie corporal' };
+    const paciente = { x: w, y: 165, texto: `S = ${r2(S(w, 165))} m²`, ancla: w > 85 ? 'end' : 'start', dx: w > 85 ? -9 : 9 };
+    const datos = [['Peso', `${w} kg`], ['Estatura', '165 cm'], ['S', `${r2(S(w, 165))} m²`]];
+    if (p === 0) return { ...base, puntos: [paciente], datos };
+    if (p === 1) return { ...base, y: [1.2, 2.4], ejeY: 'S (m²)', descripcion: 'Superficie corporal en función del peso con estatura fija', curvas: [{ f: (x) => S(x, 165), nombre: 'S con estatura de 165 cm' }], puntos: [{ x: 60, y: S(60, 165) }], datos };
+    if (p === 2) return { ...base, curvas: [nivel(S(60, 165), { nombre: 'S = 1.66 m²' })], puntos: [paciente, { x: 55, y: 180 }, { x: 66, y: 150 }], datos: [['60 kg, 165 cm', '1.66 m²'], ['55 kg, 180 cm', `${r2(S(55, 180))} m²`], ['66 kg, 150 cm', `${r2(S(66, 150))} m²`]] };
+    const mapa = [1.4, 1.6, 1.8, 2, 2.2].map((c) => nivel(c, { tenue: p === 4 }));
+    const rotulos = [[1.4, 145], [1.6, 160], [1.8, 170], [2, 180], [2.2, 190]].map(([c, h]) => ({ x: (3600 * c * c) / h, y: h, texto: String(c), color: 'c1', dx: 7, dy: -7 }));
+    if (p === 3) return { ...base, curvas: mapa, puntos: rotulos, datos: [['Curvas', 'S = 1.4 a 2.2'], ['Separación', '0.2 m²']] };
+    return { ...base, curvas: mapa, rectas: [{ y: 165 }], puntos: [paciente], datos: [...datos, ['Dosis a 75 mg/m²', `${r2(75 * S(w, 165))} mg`]] };
+  },
+};
+
+const parciales = {
+  titulo: 'z = 4 − x²/2 − y²/4',
+  control: { etiqueta: 'x', unidad: '', min: -1.5, max: 1.5, paso: 0.25, inicial: 0.5 },
+  dibujar(p, v) {
+    const a = v ?? 1;
+    const f = (x, y) => 4 - (x * x) / 2 - (y * y) / 4;
+    const z = f(a, 1);
+    const plano = (x, y) => z - a * (x - a) - 0.5 * (y - 1);
+    const corteX = { f: (t) => [t, 1, f(t, 1)], t: [-2, 2] };
+    const corteY = { f: (t) => [1, t, f(1, t)], t: [-2, 2] };
+    const tanX = { f: (t) => [t, 1, plano(t, 1)], t: [a - 1.4, a + 1.4], n: 20, color: 'c3' };
+    const tanY = { f: (t) => [1, t, plano(1, t)], t: [-0.6, 2.6], n: 20, color: 'c3' };
+    return {
+      superficie: {
+        mallas: [{ f: (x, y) => [x, y, f(x, y)], u: [-2, 2], v: [-2, 2] }, ...(p === 3 ? [{ f: (x, y) => [x, y, plano(x, y)], u: [0, 2], v: [0, 2], n: [5, 5], color: 'c3' }] : [])],
+        lineas: [[], [corteX, tanX], [corteY, tanY], [], [corteX, tanX]][p],
+        puntos: [{ p: [a, 1, z] }], limites: [[-2, 2], [-2, 2], [0, 4.6]], escalaZ: 0.7, giroInicial: -125,
+        descripcion: 'Superficie en forma de cúpula con el punto estudiado',
+      },
+      datos: [['Punto', `(${r2(a)}, 1, ${r2(z)})`], ...(p === 1 || p > 2 ? [['f_x', r2(-a)]] : []), ...(p === 2 || p === 3 ? [['f_y', '−0.5']] : [])],
+    };
+  },
+};
+
+const gradiente = {
+  titulo: 'f(x, y) = x²/4 + y²',
+  control: { etiqueta: 'Ángulo de u', unidad: 'grados', min: 0, max: 360, paso: 5, inicial: 20 },
+  dibujar(p, v) {
+    const elipse = (c, extra) => ({ puntos: Array.from({ length: 73 }, (_, k) => [2 * sqrt(c) * cos((k * PI) / 36), sqrt(c) * sin((k * PI) / 36)]), ...extra });
+    const P = [2, 1];
+    const g = { de: P, a: [3, 3], color: 'c2', texto: '∇f' };
+    // Los rangos conservan la misma escala en ambos ejes para que se vea el ángulo recto.
+    const base = { x: [-4.4, 4.6], y: [-2.2, 3.27], ejeX: 'x', ejeY: 'y', descripcion: 'Curvas de nivel elípticas y el vector gradiente en el punto (2, 1)', trazos: [0.5, 1, 3, 4].map((c) => elipse(c, { tenue: true })).concat(elipse(2)), puntos: [{ x: 2, y: 1 }] };
+    if (p === 0) return { ...base, datos: [['f(2, 1)', 2]] };
+    if (p === 1) return { ...base, flechas: [g], datos: [['∇f(2, 1)', '(1, 2)'], ['Norma', r2(sqrt(5))]] };
+    if (p === 2) return { ...base, trazos: [...base.trazos, { puntos: [[0, 2], [4, 0]], color: 'c3' }], flechas: [g], datos: [['Dirección de la curva', '(2, −1)'], ['Producto punto', '(1)(2) + (2)(−1) = 0']] };
+    const t = (v ?? 20) * (PI / 180);
+    const u = [cos(t), sin(t)];
+    return { ...base, flechas: [{ ...g, tenue: true }, { de: P, a: [2 + u[0], 1 + u[1]], color: 'c3', texto: 'u', lado: -1 }], datos: [['u', `(${r2(u[0])}, ${r2(u[1])})`], ['Derivada hacia u', r2(u[0] + 2 * u[1])], ['Máximo posible', r2(sqrt(5))]] };
+  },
+};
+
+const trazas = {
+  titulo: 'z = x²/4 + y²',
+  control: { etiqueta: 'Altura c', unidad: '', min: 0, max: 4, paso: 0.25, inicial: 2 },
+  dibujar(p, v) {
+    const c = v ?? 2;
+    const lineas = [[], [{ f: (t) => [t, 0, (t * t) / 4], t: [-4, 4] }], [{ f: (t) => [0, t, t * t], t: [-2, 2] }], [{ f: (t) => [2 * sqrt(c) * cos(t), sqrt(c) * sin(t), c], t: [0, 2 * PI], n: 60 }]][p];
+    return {
+      superficie: {
+        mallas: [{ f: (r, t) => [2 * r * cos(t), r * sin(t), r * r], u: [0, 2], v: [0, 2 * PI], n: [10, 32] }],
+        lineas, limites: [[-4, 4], [-2, 2], [0, 4]], giroInicial: -140, elevacion: 28, descripcion: 'Paraboloide elíptico con una de sus trazas',
+      },
+      datos: [[['Vértice', '(0, 0, 0)']], [['Traza', 'z = x²/4']], [['Traza', 'z = y²']], [['c', r2(c)], ['Semieje en x', r2(2 * sqrt(c))], ['Semieje en y', r2(sqrt(c))]]][p],
+    };
+  },
+};
+
+const galeria = {
+  titulo: 'Otras tres cuádricas',
+  dibujar(p) {
+    const giro = { v: [0, 2 * PI], n: [14, 30] };
+    const mallas = [
+      { f: (a, t) => [2 * sin(a) * cos(t), sin(a) * sin(t), 1.5 * cos(a)], u: [0, PI], ...giro },
+      { f: (z, t) => [2 * cos(t), sin(t), z], u: [-1.5, 1.5], ...giro },
+      { f: (x, y) => [x, y, (x * x - y * y) / 2], u: [-1.8, 1.8], v: [-1.8, 1.8] },
+    ][p];
+    const linea = [
+      [{ f: (t) => [2 * cos(t), sin(t), 0], t: [0, 2 * PI] }],
+      [-0.75, 0.75].map((z) => ({ f: (t) => [2 * cos(t), sin(t), z], t: [0, 2 * PI] })),
+      [{ f: (t) => [t, 0, (t * t) / 2], t: [-1.8, 1.8] }, { f: (t) => [0, t, (-t * t) / 2], t: [-1.8, 1.8], color: 'c3' }],
+    ][p];
+    return {
+      superficie: { mallas: [mallas], lineas: linea, limites: [[-2, 2], [-2, 2], [-1.6, 1.6]], descripcion: ['Elipsoide', 'Cilindro elíptico', 'Paraboloide hiperbólico'][p] },
+      datos: [[['Semiejes', '2, 1 y 1.5']], [['Variable ausente', 'z']], [['Traza y = 0', 'z = x²/2'], ['Traza x = 0', 'z = −y²/2']]][p],
+    };
+  },
+};
+
+const familia = {
+  titulo: 'x² + y² − z² = k',
+  control: { etiqueta: 'k', unidad: '', min: -2, max: 2, paso: 0.25, inicial: 0.5 },
+  dibujar(p, v) {
+    const k = v ?? [1, 0, -1, 0.5][p];
+    const f = (z, t) => { const r = sqrt(Math.max(0, z * z + k)); return [r * cos(t), r * sin(t), z]; };
+    const m = { f, v: [0, 2 * PI], n: [k > 0 ? 16 : 8, 30] };
+    const z0 = sqrt(Math.max(0, -k));
+    const mallas = k > 0 ? [{ ...m, u: [-2, 2] }] : [{ ...m, u: [-2, -z0] }, { ...m, u: [z0, 2] }];
+    return {
+      superficie: {
+        mallas, lineas: k > 0 ? [{ f: (t) => f(0, t), t: [0, 2 * PI] }] : [], limites: [[-2.45, 2.45], [-2.45, 2.45], [-2, 2]], elevacion: 18,
+        descripcion: `Superficie x² + y² − z² = ${k}`,
+      },
+      datos: [['k', r2(k)], ['Superficie', k > 0 ? 'Hiperboloide de una hoja' : k === 0 ? 'Cono' : 'Hiperboloide de dos hojas'], ...(k > 0 ? [['Radio de la cintura', r2(sqrt(k))]] : k < 0 ? [['Separación entre hojas', r2(2 * z0)]] : [])],
+    };
+  },
+};
+
+const criticos = {
+  titulo: 'Tres maneras de tener el gradiente en cero',
+  control: { etiqueta: 'b', unidad: '', min: -3, max: 3, paso: 0.5, inicial: -1 },
+  dibujar(p, v) {
+    const b = v ?? 1;
+    const f = [(x, y) => x * x + y * y, (x, y) => -x * x - y * y, (x, y) => x * x - y * y, (x, y) => x * x + b * x * y + y * y][p];
+    const D = [4, 4, -4, 4 - b * b][p];
+    const diagonal = b > 0 ? -1 : 1;
+    const lineas = p === 3 ? [{ f: (t) => [t, diagonal * t, f(t, diagonal * t)], t: [-1.06, 1.06] }]
+      : [{ f: (t) => [t, 0, f(t, 0)], t: [-1.5, 1.5] }, { f: (t) => [0, t, f(0, t)], t: [-1.5, 1.5], color: 'c3' }];
+    return {
+      superficie: {
+        mallas: [{ f: (r, t) => [r * cos(t), r * sin(t), f(r * cos(t), r * sin(t))], u: [0, 1.5], v: [0, 2 * PI], n: [9, 32] }],
+        lineas, puntos: [{ p: [0, 0, 0] }], limites: [[-1.5, 1.5], [-1.5, 1.5], [[0, 2.4], [-2.4, 0], [-2.4, 2.4], [-1.2, 5.7]][p]], escalaZ: p === 3 ? 0.45 : 0.6,
+        descripcion: 'Superficie con un punto crítico en el origen',
+      },
+      datos: [['Δ', r2(D)], ['Punto crítico', D < 0 ? 'Silla' : D === 0 ? 'El criterio no decide' : p === 1 ? 'Máximo' : 'Mínimo'], ...(p === 3 ? [['Curva marcada', b > 0 ? 'y = −x' : 'y = x']] : [])],
+    };
+  },
+};
+
+const lagrange = {
+  titulo: 'Maximizar E = xy con x + 2y = 20',
+  control: { etiqueta: 'x', unidad: 'mg', min: 2, max: 18, paso: 1, inicial: 5 },
+  dibujar(p, v) {
+    // Misma escala en ambos ejes: así los gradientes se ven perpendiculares a las curvas.
+    const base = { x: [0, 24.66], y: [0, 15], ejeX: 'x: fármaco 1 (mg)', ejeY: 'y: fármaco 2 (mg)', descripcion: 'Recta de la restricción y curvas de igual efecto' };
+    const recta = { f: (x) => (20 - x) / 2, hasta: 20, color: 'c2', nombre: 'Restricción' };
+    const nivel = (c, extra) => ({ f: (x) => c / x, de: 0.5, nombre: `E = ${r2(c)}`, ...extra });
+    const flechas = (x, y) => [{ punta: x !== 10, de: [x, y], a: [x + 0.4 * y, y + 0.4 * x], texto: '∇E', lado: 1 }, { punta: x !== 10, de: [x, y], a: [x + 1, y + 2], color: 'c3', texto: '∇g', lado: -1 }];
+    if (p === 0) return { ...base, curvas: [recta], datos: [['Solo fármaco 1', '20 mg'], ['Solo fármaco 2', '10 mg']] };
+    if (p === 1) { const d = sqrt(60); return { ...base, curvas: [recta, nivel(20)], puntos: [10 - d, 10 + d].map((x) => ({ x, y: (20 - x) / 2 })), datos: [['Efecto', 20], ['Cortes con la recta', 2]] }; }
+    if (p === 2) return { ...base, curvas: [recta, nivel(80)], datos: [['Efecto', 80], ['Cortes con la recta', 0]] };
+    const x = v ?? 10; const y = (20 - x) / 2;
+    return { ...base, curvas: [recta, nivel(x * y)], flechas: flechas(x, y), puntos: [{ x, y }], datos: [['(x, y)', `(${r2(x)}, ${r2(y)}) mg`], ['Efecto', r2(x * y)], ['∇E', `(${r2(y)}, ${r2(x)})`], ['∇g', '(1, 2)'], ['¿Paralelos?', x === 10 ? 'Sí, λ = 5' : 'No']] };
+  },
+};
+
+export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla, niveles, parciales, gradiente, trazas, galeria, familia, criticos, lagrange };
