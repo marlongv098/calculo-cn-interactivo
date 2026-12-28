@@ -1,6 +1,6 @@
 ---
-title: "3.4.1 Extremos relativos de funciones"
-sidebar_label: "3.4.1 Extremos relativos"
+title: "3.5.1 Extremos relativos de funciones"
+sidebar_label: "3.5.1 Extremos relativos"
 description: Puntos críticos, criterio de la segunda derivada y superficie de respuesta, con R.
 ---
 
@@ -118,7 +118,7 @@ points(60 + 10 * optimo[1], 7 + optimo[2], pch = 19, cex = 1.6, col = "#b4570b")
 
 **Interpreta:** ¿en qué dirección puedes alejarte del óptimo perdiendo menos rendimiento? Las curvas de nivel lo muestran.
 
-Hay más problemas de este tipo en [3.4.2](aplicaciones-extremos-relativos.md).
+Hay más problemas de este tipo en [3.5.2](aplicaciones-extremos-relativos.md).
 
 :::warning Errores frecuentes
 - **Detenerse en el gradiente cero.** Falta clasificar.
@@ -136,14 +136,14 @@ Hay más problemas de este tipo en [3.4.2](aplicaciones-extremos-relativos.md).
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.1-a", respuesta)
+comprobar("3.5.1-a", respuesta)
 ```
 
 **2.** Calcula $\Delta$ para $f(x,y) = x^2+3xy+y^2$ en el origen. ¿Qué tipo de punto es?
 
 ```r
 respuesta <- NA
-comprobar("3.4.1-b", respuesta)
+comprobar("3.5.1-b", respuesta)
 ```
 
 ### Ampliación
@@ -152,14 +152,14 @@ comprobar("3.4.1-b", respuesta)
 
 ```r
 respuesta <- c(NA, NA, NA)
-comprobar("3.4.1-c", respuesta)
+comprobar("3.5.1-c", respuesta)
 ```
 
 **4.** Una bandeja rectangular **sin tapa** debe contener 4000 cm³. ¿Qué largo, ancho y alto usan la menor cantidad de lámina?
 
 ```r
 respuesta <- c(NA, NA, NA)
-comprobar("3.4.1-d", respuesta)
+comprobar("3.5.1-d", respuesta)
 ```
 
 <details>

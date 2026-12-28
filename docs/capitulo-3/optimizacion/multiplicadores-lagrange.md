@@ -1,6 +1,6 @@
 ---
-title: "3.4.3 Multiplicadores de Lagrange"
-sidebar_label: "3.4.3 Multiplicadores de Lagrange"
+title: "3.5.3 Multiplicadores de Lagrange"
+sidebar_label: "3.5.3 Multiplicadores de Lagrange"
 description: Optimización con restricciones, significado del multiplicador y ejemplos, con R.
 ---
 
@@ -110,14 +110,14 @@ points(r, area(r), pch = 19, cex = 1.6, col = "#b4570b")
 
 ### Ejemplo 3. Un máximo y un mínimo a la vez
 
-Volvamos al disco de 3.4: los extremos de $x+y$ sobre el borde $x^2+y^2 = 1$ cumplen $1 = 2\lambda x$ y $1 = 2\lambda y$, de donde $x = y$ y $x = \pm\frac{1}{\sqrt2}$.
+Volvamos al disco de 3.5: los extremos de $x+y$ sobre el borde $x^2+y^2 = 1$ cumplen $1 = 2\lambda x$ y $1 = 2\lambda y$, de donde $x = y$ y $x = \pm\frac{1}{\sqrt2}$.
 
 - En $\left(\frac{1}{\sqrt2},\frac{1}{\sqrt2}\right)$: $x+y = \sqrt2$, el máximo.
 - En $\left(-\frac{1}{\sqrt2},-\frac{1}{\sqrt2}\right)$: $x+y = -\sqrt2$, el mínimo.
 
 El método entrega candidatos. **Compararlos es tu trabajo.**
 
-Las aplicaciones con dos restricciones y con regiones completas están en [3.4.4](aplicaciones-lagrange.md).
+Las aplicaciones con dos restricciones y con regiones completas están en [3.5.4](aplicaciones-lagrange.md).
 
 :::warning Errores frecuentes
 - **Olvidar la restricción.** Sin ella sobran incógnitas.
@@ -135,14 +135,14 @@ Las aplicaciones con dos restricciones y con regiones completas están en [3.4.4
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.3-a", respuesta)
+comprobar("3.5.3-a", respuesta)
 ```
 
 **2.** ¿Cuál es el valor máximo de $3x+4y$ sobre el círculo $x^2+y^2 = 25$?
 
 ```r
 respuesta <- NA
-comprobar("3.4.3-b", respuesta)
+comprobar("3.5.3-b", respuesta)
 ```
 
 ### Ampliación
@@ -151,7 +151,7 @@ comprobar("3.4.3-b", respuesta)
 
 ```r
 respuesta <- NA
-comprobar("3.4.3-c", respuesta)
+comprobar("3.5.3-c", respuesta)
 ```
 
 ### Reto
@@ -167,4 +167,4 @@ El punto es $(1,2,2)$, a distancia 3. El camino más corto es perpendicular al p
 
 ## Para cerrar
 
-Compara los dos métodos de 3.4 en una frase cada uno. ¿Cómo decides cuál usar al leer un problema?
+Compara los dos métodos de 3.5 en una frase cada uno. ¿Cómo decides cuál usar al leer un problema?

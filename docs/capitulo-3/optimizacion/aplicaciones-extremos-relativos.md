@@ -1,262 +1,312 @@
 ---
-title: "3.4.2 Aplicaciones de extremos relativos"
-sidebar_label: "3.4.2 Aplicaciones de extremos relativos"
-description: Calibración, formulación de tabletas, diseño de empaques, ubicación de una bodega y ajuste de un modelo farmacocinético.
+title: "3.5.2 Aplicaciones de extremos relativos"
+sidebar_label: "3.5.2 Aplicaciones de extremos relativos"
+description: Cinco problemas de química farmacéutica resueltos con derivadas parciales y la matriz hessiana.
 ---
 
-En estos problemas nadie te entrega la función. Hay que construirla, y ese suele ser el paso difícil.
+Todos los problemas de esta sección se resuelven con las mismas dos herramientas: las derivadas parciales para **encontrar** los puntos críticos y la matriz hessiana para **clasificarlos**.
 
-1. **Nombra las variables** que puedes elegir, con sus unidades.
-2. **Escribe la función objetivo**: qué se maximiza o se minimiza.
-3. **Usa los datos fijos**, como un volumen, para dejar solo variables libres.
-4. **Halla el punto crítico y clasifícalo.**
-5. **Interpreta:** ¿el resultado se puede llevar a la práctica?
+## El plan de trabajo
 
-## 1. La recta de calibración
-
-Para medir una concentración se preparan patrones conocidos $x_i$ y se leen sus absorbancias $y_i$. ¿Cuál es la mejor recta $y = mx+b$ para esos puntos?
-
-**Predice:** ¿la mejor recta tiene que pasar por alguno de los puntos medidos?
-
-```recorrido calibracion
-## Los datos
-Cinco patrones. Los puntos casi forman una recta, pero ninguna pasa por todos.
-## Una recta cualquiera
-Las líneas verticales son los **errores**: lo que le falta o le sobra a la recta en cada patrón.
-## La mejor recta
-Es la que hace mínima la suma de los errores al cuadrado, $E$.
-## Hazlo tú
-Cambia la pendiente. $E$ crece hacia ambos lados del mínimo.
-```
-
-Los datos $x_i$ y $y_i$ están fijos. Lo que se elige es $m$ y $b$, así que la función objetivo es
+1. **Nombra las variables** y escribe la función que quieres maximizar o minimizar.
+2. **Iguala a cero las parciales**, $f_x = 0$ y $f_y = 0$, y resuelve.
+3. **Escribe la matriz hessiana** y evalúala en cada punto crítico:
 
 $$
-E(m,b) = \sum_{i=1}^n (y_i - mx_i - b)^2.
+H = \begin{pmatrix} f_{xx} & f_{xy}\\ f_{xy} & f_{yy}\end{pmatrix}, \qquad \Delta = \det H = f_{xx}f_{yy} - f_{xy}^2.
 $$
 
-Al igualar a cero las parciales, $E_m = -2\sum x_i(y_i - mx_i - b)$ y $E_b = -2\sum(y_i - mx_i - b)$, resulta un sistema lineal:
+4. **Clasifica:** mínimo si $\Delta>0$ y $f_{xx}>0$; máximo si $\Delta>0$ y $f_{xx}<0$; silla si $\Delta<0$.
+5. **Interpreta** el resultado con sus unidades.
 
-$$
-\begin{pmatrix}\sum x_i^2 & \sum x_i\\ \sum x_i & n\end{pmatrix}
-\begin{pmatrix}m\\b\end{pmatrix} =
-\begin{pmatrix}\sum x_iy_i\\ \sum y_i\end{pmatrix}.
-$$
-
-**Es un mínimo:** $E_{mm} = 2\sum x_i^2 > 0$ y
-
-$$
-\Delta = 4\left(n\sum x_i^2 - \Big(\sum x_i\Big)^2\right) = 4n\sum(x_i-\bar x)^2,
-$$
-
-que es positivo siempre que haya al menos dos concentraciones distintas.
+Esta función hace los pasos 3 y 4. Ejecútala primero: se usa en toda la página.
 
 ```r
-x <- c(2, 4, 6, 8, 10)                         # mg/L
-y <- c(0.11, 0.19, 0.32, 0.40, 0.51)           # absorbancia
-
-N <- matrix(c(sum(x^2), sum(x), sum(x), length(x)), 2)
-recta <- setNames(solve(N, c(sum(x * y), sum(y))), c("m", "b"))
-recta
-coef(lm(y ~ x))                                # la función de R llega a lo mismo
-
-unname((0.36 - recta["b"]) / recta["m"])       # muestra con absorbancia 0.36, en mg/L
+hessiana <- function(f, x, y) {
+  ev <- function(e) eval(e, list(x = x, y = y))
+  H <- matrix(c(ev(D(D(f, "x"), "x")), ev(D(D(f, "x"), "y")),
+                ev(D(D(f, "y"), "x")), ev(D(D(f, "y"), "y"))), 2)
+  delta <- H[1, 1] * H[2, 2] - H[1, 2]^2
+  tipo  <- if (delta < 0) "silla" else if (delta == 0) "no decide" else if (H[1, 1] > 0) "mínimo" else "máximo"
+  cat("gradiente:", round(c(ev(D(f, "x")), ev(D(f, "y"))), 6), "\n")
+  print(H)
+  cat("Delta =", delta, ":", tipo, "\n\n")
+}
+hessiana(quote(x^2 + 3 * x * y + y^2), 0, 0)      # el ejercicio 2 de 3.5.1
 ```
 
-**Interpreta:** ¿por qué se elevan al cuadrado los errores en lugar de solo sumarlos? ¿Usarías esta recta para una absorbancia de 1.2?
+## 1. Una tableta que se desintegra más rápido
 
-## 2. Una tableta que se desintegra más rápido
-
-Se quiere el menor tiempo de desintegración. Se controlan el porcentaje de desintegrante $q$ y la fuerza de compresión $F$, en kN. Se fabrican nueve lotes de prueba con las variables codificadas
+El tiempo de desintegración depende del porcentaje de desintegrante $q$ y de la fuerza de compresión $F$, en kN. Con las variables codificadas $x = \dfrac{q-4}{2}$ y $y = \dfrac{F-10}{4}$, el tiempo en minutos es
 
 $$
-u = \frac{q - 4}{2}, \qquad v = \frac{F - 10}{4}.
+T(x,y) = 4 - 1.25x + 0.75y + 1.5x^2 + y^2 + 0.5xy.
 $$
 
-Con los tiempos medidos, R ajusta un modelo de segundo grado. Es el mismo principio de la recta de calibración, con más coeficientes. Luego se busca su punto crítico.
+**Puntos críticos:**
+
+$$
+\begin{aligned}T_x &= -1.25 + 3x + 0.5y = 0\\ T_y &= 0.75 + 0.5x + 2y = 0\end{aligned}
+\;\Longrightarrow\; x = 0.5,\;\; y = -0.5.
+$$
+
+**Hessiana:**
+
+$$
+H = \begin{pmatrix}3 & 0.5\\ 0.5 & 2\end{pmatrix}, \qquad \Delta = 6 - 0.25 = 5.75>0, \quad T_{xx} = 3>0.
+$$
+
+Es un **mínimo**. Corresponde a 5 % de desintegrante y 8 kN, con un tiempo de 3.5 minutos.
 
 ```r
-lotes <- expand.grid(u = c(-1, 0, 1), v = c(-1, 0, 1))
-lotes$tiempo <- c(7.5, 4.1, 4.0,  6.6, 4.1, 4.3,  8.0, 5.9, 6.5)    # minutos
-
-modelo <- lm(tiempo ~ u + v + I(u^2) + I(v^2) + I(u * v), data = lotes)
-k <- setNames(coef(modelo), c("c0", "u", "v", "uu", "vv", "uv"))
-round(k, 3)
-
-H <- matrix(c(2 * k["uu"], k["uv"], k["uv"], 2 * k["vv"]), 2)       # hessiana
-p <- solve(H, -k[c("u", "v")])
-c(Delta = det(H), f_uu = H[1, 1])
+Tiempo <- quote(4 - 1.25 * x + 0.75 * y + 1.5 * x^2 + y^2 + 0.5 * x * y)
+p <- solve(matrix(c(3, 0.5, 0.5, 2), 2), c(1.25, -0.75))
 c(desintegrante = 4 + 2 * p[1], fuerza = 10 + 4 * p[2],
-  tiempo = unname(k["c0"] + sum(k[c("u", "v")] * p) / 2))
+  minutos = eval(Tiempo, list(x = p[1], y = p[2])))
+hessiana(Tiempo, p[1], p[2])
 ```
 
-Como $\Delta>0$ y $f_{uu}>0$, es un mínimo. Además está dentro del rango ensayado.
+### La hessiana también mide la tolerancia
+
+Cerca del óptimo el gradiente es cero, así que el cambio depende solo de las segundas derivadas:
+
+$$
+\Delta T \approx \tfrac12\left(T_{xx}\,h^2 + 2T_{xy}\,hk + T_{yy}\,k^2\right).
+$$
+
+Si el desintegrante se desvía 1 %, es decir, $h = 0.5$ y $k = 0$, el tiempo aumenta $\frac12(3)(0.25) = 0.375$ minutos.
+
+**Interpreta:** ¿qué variable hay que controlar con más cuidado en la planta? Compara $T_{xx}$ con $T_{yy}$ y recuerda que una unidad de $x$ son 2 % y una de $y$ son 4 kN.
+
+## 2. Una caja con la base reforzada
+
+Una caja cerrada debe contener 3000 cm³. El cartón de la base y de la tapa cuesta 3 pesos por cm², y el de los lados, 1 peso por cm². Con base $x\times y$, la altura es $\dfrac{3000}{xy}$ y el costo queda
+
+$$
+C(x,y) = 6xy + \frac{6000}{x} + \frac{6000}{y}.
+$$
+
+**Puntos críticos:** $C_x = 6y - \dfrac{6000}{x^2} = 0$ y $C_y = 6x - \dfrac{6000}{y^2} = 0$. Entonces $x^2y = xy^2 = 1000$, y resulta $x = y = 10$, con altura 30 cm.
+
+**Hessiana:** $C_{xx} = \dfrac{12000}{x^3}$, $C_{yy} = \dfrac{12000}{y^3}$ y $C_{xy} = 6$. En $(10,10)$:
+
+$$
+H = \begin{pmatrix}12 & 6\\ 6 & 12\end{pmatrix}, \qquad \Delta = 144 - 36 = 108>0.
+$$
+
+Es un **mínimo**, con un costo de 1800 pesos.
 
 ```r
-s <- seq(-1, 1, length.out = 50)
-z <- outer(s, s, function(u, v) predict(modelo, data.frame(u = u, v = v)))
+Costo <- quote(6 * x * y + 6000 / x + 6000 / y)
+hessiana(Costo, 10, 10)
+
+s <- seq(5, 20, length.out = 60)
 par_libro()
-contour(4 + 2 * s, 10 + 4 * s, z, lwd = 2, col = "#0f6b5c", xlab = "Desintegrante (%)",
-        ylab = "Fuerza de compresión (kN)", main = "Tiempo de desintegración (min)")
-points(4 + 2 * lotes$u, 10 + 4 * lotes$v, pch = 21, bg = "white")
-points(4 + 2 * p[1], 10 + 4 * p[2], pch = 19, cex = 1.6, col = "#b4570b")
+contour(s, s, outer(s, s, function(x, y) eval(Costo)), levels = c(1810, 1850, 1900, 2000, 2200, 2500, 3000),
+        lwd = 2, col = "#0f6b5c", asp = 1, xlab = "Largo (cm)", ylab = "Ancho (cm)", main = "Costo de la caja (pesos)")
+points(10, 10, pch = 19, cex = 1.6, col = "#b4570b")
 ```
 
-**Interpreta:** los círculos son los lotes fabricados. Ninguno coincide con el óptimo. ¿Qué harías antes de cambiar la fórmula de producción?
+**Interpreta:** la caja óptima es alta y angosta. ¿Qué pasaría con la forma si la base costara lo mismo que los lados?
 
-## 3. Una caja con la base reforzada
+## 3. ¿Conviene combinar dos fármacos?
 
-Una caja cerrada debe contener 3000 cm³. El cartón de la base y de la tapa cuesta 3 pesos por cm², y el de los lados, 1 peso por cm². Con base $x\times y$ y altura $z$:
-
-$$
-C = 3(2xy) + (2xz + 2yz), \qquad z = \frac{3000}{xy}.
-$$
-
-Al sustituir $z$ quedan dos variables libres:
+El beneficio neto de administrar $x$ mg de un fármaco y $y$ mg de otro, descontados los efectos adversos, se modela como
 
 $$
-C(x,y) = 6xy + \frac{6000}{y} + \frac{6000}{x}.
+B(x,y) = 13x + 11y - x^2 - y^2 - c\,xy,
 $$
 
-De $C_x = 6y - \dfrac{6000}{x^2} = 0$ y $C_y = 6x - \dfrac{6000}{y^2} = 0$ sale $x^2y = xy^2 = 1000$. Entonces $x = y = 10$ y $z = 30$.
+donde $c$ mide cuánto se estorban entre sí.
 
-En ese punto $C_{xx} = C_{yy} = 12$ y $C_{xy} = 6$, de modo que $\Delta = 144 - 36 = 108>0$: es un **mínimo**, con un costo de 1800 pesos.
+**Predice:** si la interferencia es muy fuerte, ¿seguirá siendo buena idea mezclarlos?
+
+```recorrido interaccion
+## Interferencia leve
+Con $c = 1$ la superficie es una cima. El mejor punto es $(5, 3)$ mg, con beneficio 49.
+
+> Se dibuja solo la zona con beneficio positivo.
+## Lo que dice la hessiana
+$H = \begin{pmatrix}-2&-1\\-1&-2\end{pmatrix}$. Como $\Delta = 3>0$ y $B_{xx}<0$, es un máximo.
+## Interferencia fuerte
+Con $c = 3$ el punto crítico es una **silla**. Combinar en esa proporción es peor que usar un solo fármaco.
+## Hazlo tú
+Mueve $c$. ¿En qué valor cambia de signo $\Delta$?
+```
+
+La hessiana no depende del punto, solo de $c$:
+
+$$
+H = \begin{pmatrix}-2 & -c\\ -c & -2\end{pmatrix}, \qquad \Delta = 4 - c^2.
+$$
+
+- Con $c = 1$: $\Delta = 3$ y el punto crítico es un **máximo**, $(5,3)$.
+- Con $c = 3$: $\Delta = -5$ y el punto crítico, $(1.4,\,3.4)$, es una **silla** con beneficio 27.8. Solo con el primer fármaco, $x = 6.5$, el beneficio es 42.25.
 
 ```r
-costo <- function(p, base = 3, lado = 1, V = 3000)
-  2 * base * p[1] * p[2] + 2 * lado * V * (1 / p[1] + 1 / p[2])
+leve   <- quote(13 * x + 11 * y - x^2 - y^2 - 1 * x * y)
+fuerte <- quote(13 * x + 11 * y - x^2 - y^2 - 3 * x * y)
+hessiana(leve, 5, 3)
+hessiana(fuerte, 1.4, 3.4)
 
-optimo <- optim(c(5, 20), costo)
-c(largo = optimo$par[1], ancho = optimo$par[2], alto = 3000 / prod(optimo$par), costo = optimo$value)
-
-# Con el mismo precio en todas las caras
-igual <- optim(c(5, 20), costo, base = 1)$par
-c(largo = igual[1], ancho = igual[2], alto = 3000 / prod(igual))
+c(combinados = eval(leve, list(x = 5, y = 3)),
+  silla = eval(fuerte, list(x = 1.4, y = 3.4)), solo_el_primero = eval(fuerte, list(x = 6.5, y = 0)))
 ```
 
-**Interpreta:** al encarecer la base, la caja se vuelve alta y angosta. ¿Qué forma tiene cuando todas las caras cuestan lo mismo?
+**Interpreta:** quien solo iguale el gradiente a cero recomendaría $(1.4,\,3.4)$ en el segundo caso. ¿Qué paso le faltó?
 
-## 4. Dónde ubicar una bodega
+## 4. Las formas de una molécula
 
-Una bodega abastecerá a tres hospitales. Las posiciones están en km y cada hospital recibe varios envíos por semana:
-
-| Hospital | Posición | Envíos |
-| --- | --- | --- |
-| A | $(0, 0)$ | 2 |
-| B | $(6, 0)$ | 1 |
-| C | $(3, 9)$ | 3 |
-
-Se minimiza la suma de las distancias **al cuadrado**, multiplicada por los envíos:
+Una molécula flexible cambia de forma al girar sus enlaces. Su energía, en kJ/mol, se modela con dos coordenadas de giro:
 
 $$
-f(x,y) = \sum_i w_i\left[(x-a_i)^2 + (y-b_i)^2\right].
+E(x,y) = 10\left(x^4 - 2x^2 + y^2 + 1\right).
 $$
 
-Al derivar, $2\sum w_i(x - a_i) = 0$, y lo mismo con $y$. El óptimo es el **promedio ponderado** de las posiciones:
+**Puntos críticos:** $E_x = 40x(x^2-1) = 0$ y $E_y = 20y = 0$. Hay **tres**: $(-1,0)$, $(0,0)$ y $(1,0)$.
 
-$$
-x = \frac{\sum w_ia_i}{\sum w_i} = \frac{0+6+9}{6} = 2.5, \qquad
-y = \frac{\sum w_ib_i}{\sum w_i} = \frac{27}{6} = 4.5.
-$$
+**Hessiana:** $E_{xx} = 120x^2 - 40$, $E_{yy} = 20$ y $E_{xy} = 0$.
 
-Es un mínimo porque $f_{xx} = f_{yy} = 2\sum w_i>0$ y $f_{xy} = 0$.
+| Punto | $E_{xx}$ | $\Delta$ | Clasificación | Energía | Significado químico |
+| --- | --- | --- | --- | --- | --- |
+| $(\pm1, 0)$ | 80 | 1600 | Mínimo | 0 | Conformación estable |
+| $(0, 0)$ | −40 | −800 | Silla | 10 | Estado de transición |
+
+Aquí la silla no es un estorbo: es la respuesta. Para pasar de una forma estable a la otra, la molécula cruza el punto más bajo de la barrera, que es una silla. La diferencia de 10 kJ/mol es la **barrera de energía**.
 
 ```r
-a <- c(0, 6, 3); b <- c(0, 0, 9); w <- c(2, 1, 3)
+E <- quote(10 * (x^4 - 2 * x^2 + y^2 + 1))
+for (a in c(-1, 0, 1)) hessiana(E, a, 0)
 
-c(x = weighted.mean(a, w), y = weighted.mean(b, w))
-
-# Si importa la distancia recorrida, sin elevar al cuadrado, no hay fórmula sencilla
-recorrido <- function(p) sum(w * sqrt((p[1] - a)^2 + (p[2] - b)^2))
-bodega <- optim(c(2.5, 4.5), recorrido)$par
-round(bodega, 1)
-c(promedio = recorrido(c(2.5, 4.5)), optimo = recorrido(bodega))
+x <- seq(-1.6, 1.6, length.out = 45)
+y <- seq(-1.1, 1.1, length.out = 45)
+z <- outer(x, y, function(x, y) eval(E))
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+persp(x, y, z, theta = 25, phi = 40, col = "#8fc7ba", border = "#0f6b5c", main = "Energía")
+contour(x, y, z, levels = c(2, 5, 10, 15, 20), lwd = 2, col = "#0f6b5c", xlab = "x", ylab = "y", main = "Mapa de energía")
+points(c(-1, 1), c(0, 0), pch = 19, col = "#4b5fa8")
+points(0, 0, pch = 17, cex = 1.3, col = "#b4570b")
+par(mfrow = c(1, 1))
 ```
 
-Con la distancia sin elevar al cuadrado, la bodega queda **en el hospital C**. Allí la función tiene un pico y no existe el gradiente. Por eso la definición de punto crítico incluye los puntos sin derivada.
+**Interpreta:** en el mapa, ¿cómo se distinguen los mínimos de la silla mirando solo las curvas de nivel?
 
-**Interpreta:** las dos respuestas difieren mucho. ¿Cuál de las dos funciones describe mejor el gasto en combustible? Elegir la función objetivo es una decisión, no un cálculo.
+## 5. Extraer un principio activo
 
-## 5. Estimar las constantes de un fármaco
-
-Tras una inyección rápida, la concentración sigue $C(t) = C_0e^{-kt}$, como en [1.2](../../capitulo-1/edo-primer-orden.md). A partir de seis muestras de sangre se quieren estimar $C_0$ y $k$. La función objetivo vuelve a ser una suma de cuadrados:
+En la extracción a partir de una planta, el rendimiento depende del tiempo $x$, en horas, y de la relación solvente/planta $y$. Más tiempo extrae más, pero también degrada el compuesto:
 
 $$
-E(C_0, k) = \sum_i\left(C_i - C_0e^{-kt_i}\right)^2.
+f(x,y) = 300\,x\,y\,e^{-\frac x2 - y}, \qquad x, y>0.
 $$
 
-Esta vez las ecuaciones $E_{C_0} = 0$ y $E_k = 0$ **no son lineales**. Se resuelven numéricamente:
+**Puntos críticos:** por la regla del producto,
+
+$$
+f_x = 300\,y\,e^{-\frac x2-y}\left(1-\frac x2\right) = 0, \qquad
+f_y = 300\,x\,e^{-\frac x2-y}(1-y) = 0
+\;\Longrightarrow\; x = 2,\;\; y = 1.
+$$
+
+**Hessiana:** en $(2,1)$, con $f = 600e^{-2} \approx 81.2$, queda
+
+$$
+H = \begin{pmatrix}-\frac f4 & 0\\ 0 & -f\end{pmatrix}, \qquad \Delta = \frac{f^2}{4}>0, \quad f_{xx}<0.
+$$
+
+Es un **máximo**: 2 horas, relación 1 y rendimiento de 81.2 %.
 
 ```r
-t <- c(1, 2, 4, 6, 8, 12)                      # h
-C <- c(8.1, 6.8, 4.4, 3.1, 2.0, 0.9)           # mg/L
-
-E <- function(p) sum((C - p[1] * exp(-p[2] * t))^2)
-ajuste <- optim(c(8, 0.1), E)$par
-c(C0 = ajuste[1], k = ajuste[2], vida_media = log(2) / ajuste[2], error = E(ajuste))
-
-par_libro()
-plot(t, C, pch = 19, cex = 1.3, col = "#b4570b", xlim = c(0, 14), ylim = c(0, 11),
-     xlab = "Tiempo (h)", ylab = "Concentración (mg/L)", main = "Modelo ajustado a los datos")
-curve(ajuste[1] * exp(-ajuste[2] * x), 0, 14, add = TRUE, lwd = 3, col = "#0f6b5c")
+Rend <- quote(300 * x * y * exp(-x / 2 - y))
+eval(Rend, list(x = 2, y = 1))
+hessiana(Rend, 2, 1)
 ```
 
-Un método numérico entrega **un** punto. Para confirmar que es un mínimo, comprueba el gradiente y $\Delta$:
+### Cuando no se puede despejar
+
+Aquí las ecuaciones se resolvieron a mano. Si no fuera posible, el **método de Newton** usa la hessiana para acercarse al punto crítico. En cada paso resuelve un sistema lineal:
+
+$$
+H\,\mathbf{d} = -\nabla f, \qquad \text{nuevo punto} = \text{punto} + \mathbf{d}.
+$$
 
 ```r
-H <- optimHess(ajuste, E)                      # hessiana numérica
-c(Delta = det(H), f_11 = H[1, 1])
+newton <- function(f, p, pasos = 6) {
+  for (i in seq_len(pasos)) {
+    ev <- function(e) eval(e, list(x = p[1], y = p[2]))
+    g <- c(ev(D(f, "x")), ev(D(f, "y")))
+    H <- matrix(c(ev(D(D(f, "x"), "x")), ev(D(D(f, "x"), "y")),
+                  ev(D(D(f, "y"), "x")), ev(D(D(f, "y"), "y"))), 2)
+    p <- p + solve(H, -g)
+    cat("paso", i, ":", format(round(p, 6), nsmall = 6), "\n")
+  }
+  invisible(p)
+}
+newton(Rend, c(1.5, 0.8))
 ```
 
-**Interpreta:** ¿cómo cambiaría el ajuste si la muestra de las 12 horas se hubiera contaminado? Cambia `0.9` por `3` y vuelve a ejecutar.
+Newton busca **cualquier** punto crítico: mínimo, máximo o silla. Al terminar hay que clasificarlo.
+
+**Interpreta:** cambia el punto inicial por `c(0.2, 0.1)`. ¿A dónde llega? Usa `hessiana(Rend, 0, 0)` para saber qué encontró.
 
 :::warning Errores frecuentes
-- **Derivar respecto a los datos.** En la calibración, las variables son $m$ y $b$, no $x$ y $y$.
-- **Dejar una variable de más.** Si el volumen está fijo, una dimensión depende de las otras dos.
-- **Olvidar deshacer la codificación.** El laboratorio necesita porcentaje y kN, no $u$ y $v$.
-- **Aceptar el resultado de `optim()` sin revisarlo.** Prueba otro punto inicial y mira la gráfica.
+- **Dar por óptimo todo punto crítico.** En el problema 3, eso lleva a la peor decisión.
+- **Evaluar la hessiana en un punto cualquiera.** Se evalúa en el punto crítico.
+- **Mirar solo $f_{xx}$ y $f_{yy}$.** Con $c = 3$ las dos son negativas y aun así hay una silla: decide $f_{xy}$.
+- **Olvidar deshacer la codificación.** El laboratorio necesita porcentaje y kN, no $x$ y $y$.
 :::
 
 ## Practica
 
 ### Base
 
-**1.** Un laboratorio móvil atenderá clínicas ubicadas en $(0,0)$, $(4,0)$ y $(2,6)$, con la misma demanda. ¿Qué punto minimiza la suma de las distancias al cuadrado?
-
-```r
-respuesta <- c(NA, NA)
-comprobar("3.4.2-a", respuesta)
-```
-
-**2.** Halla la recta de mínimos cuadrados para los puntos $(1,2)$, $(2,3)$ y $(3,5)$. Escribe $m$ y luego $b$.
-
-```r
-respuesta <- c(NA, NA)
-comprobar("3.4.2-b", respuesta)
-```
-
-### Ampliación
-
-**3.** Un producto se vende en jarabe y en tabletas. Con $x$ y $y$ cientos de unidades, la ganancia es $G = 50x + 40y - x^2 - y^2 - xy$, en miles de pesos. ¿Cuánto conviene producir y cuál es la ganancia? Escribe $x$, $y$ y $G$.
+**1.** El costo de operar un equipo es $C(x,y) = xy + \dfrac8x + \dfrac8y$, con $x,y>0$. Halla el punto crítico y el valor de $\Delta$ allí. Escribe $x$, $y$ y $\Delta$.
 
 ```r
 respuesta <- c(NA, NA, NA)
-comprobar("3.4.2-c", respuesta)
+comprobar("3.5.2-a", respuesta)
+```
+
+**2.** La energía de una molécula es $E(x,y) = x^3 - 3x + y^2$. ¿Cuál es la barrera, es decir, la diferencia de energía entre la silla y el mínimo?
+
+```r
+respuesta <- NA
+comprobar("3.5.2-b", respuesta)
 ```
 
 <details>
 <summary>Pista</summary>
 
-El gradiente se anula cuando $2x + y = 50$ y $x + 2y = 40$.
+Los puntos críticos son $(1,0)$ y $(-1,0)$. Clasifícalos con $E_{xx} = 6x$ y $E_{yy} = 2$.
 
 </details>
 
-**4.** Repite el problema de la caja si la base y la tapa cuestan $p$ veces lo que cuestan los lados. Demuestra que la altura es $p$ veces el lado de la base.
+### Ampliación
+
+**3.** Un producto se vende en jarabe y en tabletas. Con $x$ y $y$ en cientos de unidades, la ganancia es $G = 50x + 40y - x^2 - y^2 - xy$, en miles de pesos. ¿Cuánto conviene producir y cuál es la ganancia? Escribe $x$, $y$ y $G$, y confirma con la hessiana que es un máximo.
+
+```r
+respuesta <- c(NA, NA, NA)
+comprobar("3.5.2-c", respuesta)
+```
+
+**4.** En el problema de la tableta, ¿cuánto aumenta el tiempo si $x$ y $y$ se desvían $0.2$ cada una, en el mismo sentido? Usa la hessiana.
+
+```r
+respuesta <- NA
+comprobar("3.5.2-d", respuesta)
+```
 
 ### Reto
 
-**5.** El ajuste de $C_0e^{-kt}$ también se puede hacer con una recta: $\ln C = \ln C_0 - kt$. Hazlo con `lm(log(C) ~ t)` y compara las dos estimaciones. ¿Qué mediciones pesan más en cada método?
+**5.** Repite el problema de la caja si la base y la tapa cuestan $p$ veces lo que cuestan los lados. Demuestra que la altura óptima es $p$ veces el lado de la base y que el punto crítico siempre es un mínimo.
+
+<details>
+<summary>Pista</summary>
+
+El costo es $C = 2pxy + \dfrac{2V}{x} + \dfrac{2V}{y}$. En el punto crítico, $C_{xx} = C_{yy} = 4p$ y $C_{xy} = 2p$.
+
+</details>
 
 ## Para cerrar
 
-De los cinco problemas, ¿en cuáles el óptimo salió de un sistema lineal? ¿Qué tienen en común sus funciones objetivo?
+En los problemas 3 y 4 apareció una silla. En uno era una mala decisión y en el otro era la respuesta. Explica la diferencia.

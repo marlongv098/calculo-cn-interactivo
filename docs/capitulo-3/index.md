@@ -11,12 +11,13 @@ La dosis de una quimioterapia depende del peso **y** de la estatura. El rendimie
 | --- | --- |
 | [3.1 Funciones de varias variables](funciones-varias-variables.md) | ¿Cómo se describe algo que depende de varias cantidades? |
 | [3.2 Derivadas](derivadas-varias-variables.md) | ¿Qué pasa si cambia solo una de ellas? ¿Y si cambian todas? |
-| [3.3 Cuádricas y aplicaciones](cuadricas.md) | ¿Qué forma tiene una superficie de segundo grado? |
-| [3.4 Optimización](optimizacion/index.md) | ¿Cuál es la mejor combinación? |
-| [3.4.1 Extremos relativos](optimizacion/extremos-relativos.md) | ¿Qué temperatura y qué pH dan el mayor rendimiento? |
-| [3.4.2 Aplicaciones de extremos relativos](optimizacion/aplicaciones-extremos-relativos.md) | ¿Cómo se ajusta una recta o se diseña un empaque? |
-| [3.4.3 Multiplicadores de Lagrange](optimizacion/multiplicadores-lagrange.md) | ¿Y si además hay que respetar un límite? |
-| [3.4.4 Aplicaciones de Lagrange](optimizacion/aplicaciones-lagrange.md) | ¿Cómo se reparte un presupuesto o se corrige una mezcla? |
+| [3.3 Aplicaciones de la derivada](aplicaciones-derivada.md) | ¿Qué parámetro influye más? ¿Qué tan confiable es un resultado? |
+| [3.4 Cuádricas y aplicaciones](cuadricas.md) | ¿Qué forma tiene una superficie de segundo grado? |
+| [3.5 Optimización](optimizacion/index.md) | ¿Cuál es la mejor combinación? |
+| [3.5.1 Extremos relativos](optimizacion/extremos-relativos.md) | ¿Qué temperatura y qué pH dan el mayor rendimiento? |
+| [3.5.2 Aplicaciones de extremos relativos](optimizacion/aplicaciones-extremos-relativos.md) | ¿Conviene combinar dos fármacos? ¿Cómo se diseña un empaque? |
+| [3.5.3 Multiplicadores de Lagrange](optimizacion/multiplicadores-lagrange.md) | ¿Y si además hay que respetar un límite? |
+| [3.5.4 Aplicaciones de Lagrange](optimizacion/aplicaciones-lagrange.md) | ¿Cómo se reparte un presupuesto o se corrige una mezcla? |
 
 ## Qué vas a lograr
 

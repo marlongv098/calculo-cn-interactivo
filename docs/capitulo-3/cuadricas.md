@@ -1,6 +1,6 @@
 ---
-title: "3.3 Cuádricas y aplicaciones"
-sidebar_label: "3.3 Cuádricas y aplicaciones"
+title: "3.4 Cuádricas y aplicaciones"
+sidebar_label: "3.4 Cuádricas y aplicaciones"
 description: Trazas, clasificación de superficies cuádricas y aplicaciones en agitación, partículas y óptica.
 ---
 
@@ -45,7 +45,7 @@ $\frac{x^2}{4}+\frac{y^2}{1}+\frac{z^2}{2.25} = 1$. Todas sus trazas son elipses
 ## Cilindro elíptico
 $\frac{x^2}{4}+y^2 = 1$. Como no aparece $z$, la misma elipse se repite a cualquier altura.
 ## Paraboloide hiperbólico
-$z = \frac{x^2}{2} - \frac{y^2}{2}$. Sube en una dirección y baja en la otra. La reconocerás en 3.4.1 como **punto de silla**.
+$z = \frac{x^2}{2} - \frac{y^2}{2}$. Sube en una dirección y baja en la otra. La reconocerás en 3.5.1 como **punto de silla**.
 ```
 
 ### Una familia que cambia de forma
@@ -160,14 +160,14 @@ par(mfrow = c(1, 1))
 
 ```r
 respuesta <- c(NA, NA, NA)
-comprobar("3.3-a", respuesta)
+comprobar("3.4-a", respuesta)
 ```
 
 **2.** ¿Qué radio tiene la traza de $x^2+y^2-z^2 = 16$ en el plano $z = 3$?
 
 ```r
 respuesta <- NA
-comprobar("3.3-b", respuesta)
+comprobar("3.4-b", respuesta)
 ```
 
 ### Ampliación
@@ -176,14 +176,14 @@ comprobar("3.3-b", respuesta)
 
 ```r
 respuesta <- c(NA, NA, NA, NA)
-comprobar("3.3-c", respuesta)
+comprobar("3.4-c", respuesta)
 ```
 
 **4.** Un tanque de 0.2 m de radio gira y presenta un desnivel de 0.1 m entre la pared y el centro. ¿Cuál es su velocidad angular, en rad/s? Usa $g = 9.81$.
 
 ```r
 respuesta <- NA
-comprobar("3.3-d", respuesta)
+comprobar("3.4-d", respuesta)
 ```
 
 <details>

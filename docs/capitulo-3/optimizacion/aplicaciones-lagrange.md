@@ -1,6 +1,6 @@
 ---
-title: "3.4.4 Aplicaciones de multiplicadores de Lagrange"
-sidebar_label: "3.4.4 Aplicaciones de Lagrange"
+title: "3.5.4 Aplicaciones de multiplicadores de Lagrange"
+sidebar_label: "3.5.4 Aplicaciones de Lagrange"
 description: Presupuestos, combinación de mediciones, corrección de mezclas, forma de una cápsula y regiones seguras de operación.
 ---
 
@@ -139,7 +139,7 @@ round(data.frame(radio = r, cilindro = h, largo_total = h + 2 * r, diametro = 2 
 
 ## 5. El mejor rendimiento en una región segura
 
-En [3.4.1](extremos-relativos.md) el rendimiento $R(x,y) = 70 + 10x + 3y - 4x^2 - 3y^2 + 2xy$ alcanzó su máximo en $(1.5, 1)$. Ahora el equipo solo es seguro cerca de las condiciones habituales: $x^2+y^2 \le 1$.
+En [3.5.1](extremos-relativos.md) el rendimiento $R(x,y) = 70 + 10x + 3y - 4x^2 - 3y^2 + 2xy$ alcanzó su máximo en $(1.5, 1)$. Ahora el equipo solo es seguro cerca de las condiciones habituales: $x^2+y^2 \le 1$.
 
 ```recorrido region
 ## El óptimo está fuera
@@ -152,7 +152,7 @@ La mejor curva de nivel apenas toca el borde. Allí $\nabla R$ y el radio son pa
 Recorre el borde y busca el mayor rendimiento.
 ```
 
-El procedimiento de [3.4](index.md) tiene dos partes:
+El procedimiento de [3.5](index.md) tiene dos partes:
 
 - **Interior:** el único punto crítico de $R$ es $(1.5, 1)$ y no está en la región. No hay candidatos.
 - **Borde:** se resuelve $\nabla R = \lambda(2x, 2y)$ con $x^2+y^2 = 1$.
@@ -199,14 +199,14 @@ points(a, borde(a), pch = 19, cex = 1.6, col = "#b4570b")
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.4-a", respuesta)
+comprobar("3.5.4-a", respuesta)
 ```
 
 **2.** Maximiza $Q = x\,y^2$ con $x + y = 9$ y $x,y>0$. Escribe $(x, y)$.
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.4-b", respuesta)
+comprobar("3.5.4-b", respuesta)
 ```
 
 <details>
@@ -222,14 +222,14 @@ Usa la regla de los exponentes: $x$ recibe $\frac13$ del total y $y$ recibe $\fr
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.4-c", respuesta)
+comprobar("3.5.4-c", respuesta)
 ```
 
 **4.** Halla el valor máximo de $f(x,y) = x^2 + 2y^2$ en la región $x^2+y^2\le1$. Revisa el interior y el borde.
 
 ```r
 respuesta <- NA
-comprobar("3.4.4-d", respuesta)
+comprobar("3.5.4-d", respuesta)
 ```
 
 ### Reto

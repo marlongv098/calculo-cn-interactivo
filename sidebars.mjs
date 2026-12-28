@@ -35,10 +35,11 @@ export default {
       items: [
         'capitulo-3/funciones-varias-variables',
         'capitulo-3/derivadas-varias-variables',
+        'capitulo-3/aplicaciones-derivada',
         'capitulo-3/cuadricas',
         {
           type: 'category',
-          label: '3.4 Optimización',
+          label: '3.5 Optimización',
           collapsed: false,
           link: { type: 'doc', id: 'capitulo-3/optimizacion/index' },
           items: [

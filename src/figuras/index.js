@@ -397,17 +397,52 @@ const lagrange = {
   },
 };
 
-const calibracion = {
-  titulo: 'Absorbancia de cinco patrones',
-  control: { etiqueta: 'Pendiente m', unidad: '', min: 0.035, max: 0.065, paso: 0.0025, inicial: 0.0425 },
+const interaccion = {
+  titulo: 'Beneficio de combinar dos fármacos',
+  control: { etiqueta: 'c', unidad: '', min: 0, max: 3, paso: 0.25, inicial: 1.5 },
   dibujar(p, v) {
-    const xs = [2, 4, 6, 8, 10]; const ys = [0.11, 0.19, 0.32, 0.40, 0.51];
-    const [m, b] = [null, [0.035, 0.12], [0.0505, 0.003], [v ?? 0.0425, 0.003]][p] || [];
-    const base = { x: [0, 12], y: [0, 0.6], ejeX: 'Concentración (mg/L)', ejeY: 'Absorbancia', descripcion: 'Cinco patrones de calibración y una recta', puntos: xs.map((x, i) => ({ x, y: ys[i] })) };
-    if (p === 0) return { ...base, datos: [['Patrones', 5]] };
-    const f = (x) => m * x + b;
-    const E = xs.reduce((t, x, i) => t + (ys[i] - f(x)) ** 2, 0);
-    return { ...base, curvas: [{ f, nombre: 'Recta' }], errores: xs.map((x, i) => [x, ys[i], x, f(x)]), datos: [['m', String(m)], ['b', String(b)], ['E', E.toFixed(5)]] };
+    const c = v ?? [1, 1, 3, 1.5][p];
+    const B = (x, y) => 13 * x + 11 * y - x * x - y * y - c * x * y;
+    const D = 4 - c * c;
+    const critico = D === 0 ? null : [(26 - 11 * c) / D, (22 - 13 * c) / D];
+    const visible = critico && critico.every((q) => q >= 0);
+    // Se dibuja solo la zona de beneficio positivo: hasta R(a) en la dirección de ángulo a.
+    const alcance = (a) => (13 * cos(a) + 11 * sin(a)) / (1 + c * sin(a) * cos(a));
+    const recta = (pendiente) => {
+      // Tramo de la recta por el punto crítico que queda dentro de la zona dibujada.
+      const t = Array.from({ length: 261 }, (_, k) => -13 + k / 10).filter((d) => { const [x, y] = [critico[0] + d, critico[1] + pendiente * d]; return x >= 0 && y >= 0 && B(x, y) >= 0; });
+      return { f: (d) => { const [x, y] = [critico[0] + d, critico[1] + pendiente * d]; return [x, y, B(x, y)]; }, t: [t[0], t[t.length - 1]] };
+    };
+    const lineas = visible && p > 0 ? [recta(1), { ...recta(-1), color: 'c3' }] : [];
+    return {
+      superficie: {
+        mallas: [{ f: (q, a) => { const r = q * alcance(a); const [x, y] = [r * cos(a), r * sin(a)]; return [x, y, B(x, y)]; }, u: [0, 1], v: [0, PI / 2], n: [16, 20] }],
+        lineas, puntos: visible ? [{ p: [...critico, B(...critico)] }] : [], limites: [[0, 13], [0, 13], [0, 73]], escalaZ: 0.11,
+        descripcion: `Superficie del beneficio con c = ${c}`,
+      },
+      datos: [['c', r2(c)], ['Δ = 4 − c²', r2(D)], ['Punto crítico', critico ? `(${r2(critico[0])}, ${r2(critico[1])})` : 'No hay'], ['Tipo', D > 0 ? 'Máximo' : D < 0 ? 'Silla' : 'No hay'], ...(critico && !visible ? [['Dosis', 'fuera de lo posible']] : [])],
+    };
+  },
+};
+
+const difusion = {
+  titulo: 'Concentración alrededor de un parche',
+  control: { etiqueta: 'Posición', unidad: 'grados', min: 0, max: 360, paso: 5, inicial: 0 },
+  dibujar(p, v) {
+    // C = 80 exp(−(x²/8 + y²/2)); en x = 2√2 cos t, y = √2 sen t se cumple C = 80/e.
+    const curva = (q, extra) => ({ puntos: Array.from({ length: 73 }, (_, k) => [2 * sqrt(2 * q) * cos((k * PI) / 36), sqrt(2 * q) * sin((k * PI) / 36)]), ...extra });
+    const t = v == null ? PI / 4 : (v * PI) / 180;
+    const [x, y] = [2 * sqrt(2) * cos(t), sqrt(2) * sin(t)];
+    const C = 80 * exp(-1);
+    const g = [(-C * x) / 4, -C * y];
+    const n = Math.hypot(...g);
+    const u = g.map((q) => (1.3 * q) / n);
+    // Los rangos conservan la misma escala en ambos ejes.
+    const base = { x: [-4.93, 4.93], y: [-3, 3], ejeX: 'x (mm)', ejeY: 'y (mm)', descripcion: 'Curvas elípticas de igual concentración', trazos: [0.3, 0.6, 1.8, 3].map((q) => curva(q, { tenue: true })).concat(curva(1)), puntos: [{ x: 0, y: 0, texto: 'centro', dy: 20, ancla: 'middle', dx: 0 }, { x, y }] };
+    const haciaDentro = { de: [x, y], a: [x + u[0], y + u[1]], color: 'c3', texto: '∇C', tenue: p > 1 };
+    const flujo = { de: [x, y], a: [x - u[0], y - u[1]], color: 'c2', texto: 'J', punta: true };
+    if (p === 0) return { ...base, datos: [['C en el centro', 80], ['C en la curva marcada', r2(C)]] };
+    return { ...base, flechas: p === 1 ? [haciaDentro] : [haciaDentro, flujo], datos: [['Punto', `(${r2(x)}, ${r2(y)}) mm`], ['∇C', `(${r2(g[0])}, ${r2(g[1])})`], ...(p > 1 ? [['Dirección del flujo', `(${r2(-g[0] / n)}, ${r2(-g[1] / n)})`]] : [])] };
   },
 };
 
@@ -437,4 +472,4 @@ const region = {
   },
 };
 
-export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla, niveles, parciales, gradiente, trazas, galeria, familia, criticos, lagrange, calibracion, region };
+export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla, niveles, parciales, gradiente, trazas, galeria, familia, criticos, lagrange, region, interaccion, difusion };

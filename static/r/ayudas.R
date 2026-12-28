@@ -107,58 +107,75 @@
     list(v = 100 * (2 / 70 + 1 / 170), m = "Falta el factor 1/2."),
     list(v = 0.5 * (2 / 70 + 1 / 170), m = "Exprésalo en porcentaje: multiplica por 100."),
     list(v = 1.5, m = "Sumaste kilogramos con centímetros. Usa errores relativos."))),
-  "3.3-a" = list(v = c(3, 2, 1), e = list(
+  "3.3-a" = list(v = 50.7, e = list(
+    list(v = 52.3, m = "Revisa el signo: f disminuye cuando aumenta la segunda variable."),
+    list(v = 49.2, m = "Falta el aporte de la primera variable."),
+    list(v = 51.5, m = "Falta el aporte de la segunda variable."))),
+  "3.3-b" = list(v = -0.6, e = list(
+    list(v = 0.6, m = "Falta el signo: si k aumenta, la concentración baja."),
+    list(v = -3, m = "Esa es la derivada dividida entre C. Falta multiplicar por k."))),
+  "3.3-c" = list(v = 2.5 * sqrt(0.004^2 + 0.005^2), e = list(
+    list(v = sqrt(0.004^2 + 0.005^2), m = "Ese es el error relativo. Multiplica por 2.5 mg/mL."),
+    list(v = 2.5 * 0.009, m = "Sumaste los errores sin elevarlos al cuadrado: es el peor caso."))),
+  "3.3-d" = list(v = 6 / 60 + 300 / 3600, e = list(
+    list(v = 6 / 60 - 300 / 3600, m = "El volumen disminuye: V' = -1. Los dos términos suman."),
+    list(v = 0.1, m = "Falta el efecto de la evaporación."))),
+  "3.4-a" = list(v = c(3, 2, 1), e = list(
     list(v = c(9, 4, 1), m = "Esos son los cuadrados de los semiejes."),
     list(v = c(2, 3, 6), m = "Primero divide toda la ecuación entre 36."))),
-  "3.3-b" = list(v = 5, e = list(
+  "3.4-b" = list(v = 5, e = list(
     list(v = 25, m = "Ese es el radio al cuadrado."),
     list(v = sqrt(7), m = "Revisa el signo: x^2 + y^2 = 16 + 9."))),
-  "3.3-c" = list(v = c(2, -3, 1, 5), e = list(
+  "3.4-c" = list(v = c(2, -3, 1, 5), e = list(
     list(v = c(-2, 3, -1, 5), m = "Los signos del centro están invertidos."),
     list(v = c(2, -3, 1, 25), m = "Ese último número es el radio al cuadrado."),
     list(v = c(2, -3, 1, sqrt(11)), m = "Al completar cuadrados, suma 4 + 9 + 1 al otro lado."))),
-  "3.3-d" = list(v = sqrt(2 * 9.81 * 0.1) / 0.2, e = list(
+  "3.4-d" = list(v = sqrt(2 * 9.81 * 0.1) / 0.2, e = list(
     list(v = 2 * 9.81 * 0.1 / 0.04, m = "Ese es omega al cuadrado."),
     list(v = sqrt(9.81 * 0.1) / 0.2, m = "Falta el factor 2 dentro de la raíz."))),
-  "3.4.1-a" = list(v = c(2, -3), e = list(
+  "3.5.1-a" = list(v = c(2, -3), e = list(
     list(v = c(-2, 3), m = "Revisa los signos: 2x - 4 = 0 y 2y + 6 = 0."))),
-  "3.4.1-b" = list(v = -5, e = list(
+  "3.5.1-b" = list(v = -5, e = list(
     list(v = 1, m = "Falta elevar f_xy al cuadrado: 4 - 9."),
     list(v = 5, m = "El orden es f_xx f_yy menos el cuadrado de f_xy."),
     list(v = 13, m = "El cuadrado de f_xy se resta."))),
-  "3.4.1-c" = list(v = c(2, 2, -4), e = list(
+  "3.5.1-c" = list(v = c(2, 2, -4), e = list(
     list(v = c(2, 2, 4), m = "El punto es correcto. Vuelve a evaluar f: 8 + 4 - 8 - 8."))),
-  "3.4.1-d" = list(v = c(20, 20, 10), e = list(
+  "3.5.1-d" = list(v = c(20, 20, 10), e = list(
     list(v = rep(4000^(1 / 3), 3), m = "El cubo es óptimo con tapa. Esta bandeja no la tiene."))),
-  "3.4.3-a" = list(v = c(2, 6), e = list(
+  "3.5.3-a" = list(v = c(2, 6), e = list(
     list(v = c(6, 2), m = "Están invertidos: primero x, luego y."),
     list(v = c(3, 3), m = "Cumple la restricción, pero no maximiza. Usa y = 3 lambda, x = lambda."))),
-  "3.4.3-b" = list(v = 25, e = list(
+  "3.5.3-b" = list(v = 25, e = list(
     list(v = -25, m = "Ese es el mínimo."),
     list(v = 7, m = "El punto (1, 1) no está en el círculo."))),
-  "3.4.3-c" = list(v = (500 / pi)^(1 / 3), e = list(
+  "3.5.3-c" = list(v = (500 / pi)^(1 / 3), e = list(
     list(v = (1000 / pi)^(1 / 3), m = "Ese es el óptimo de un frasco sin tapa. Aquí h = 2r."),
     list(v = 2 * (500 / pi)^(1 / 3), m = "Ese es el diámetro."))),
-  "3.4.2-a" = list(v = c(2, 2), e = list(
-    list(v = c(6, 6), m = "Esas son las sumas. Falta dividir entre 3."),
-    list(v = c(2, 3), m = "Ese es el centro del rectángulo que las contiene, no el promedio."))),
-  "3.4.2-b" = list(v = c(1.5, 1 / 3), e = list(
-    list(v = c(1 / 3, 1.5), m = "Están invertidos: primero m, luego b."),
-    list(v = c(1.5, 0.5), m = "Esa recta pasa por el primero y el último punto. Usa los tres."))),
-  "3.4.2-c" = list(v = c(20, 10, 700), e = list(
+  "3.5.2-a" = list(v = c(2, 2, 3), e = list(
+    list(v = c(2, 2, 4), m = "Falta restar el cuadrado de C_xy, que vale 1."),
+    list(v = c(2, 2, 12), m = "Ese es el costo mínimo. Se pide Delta."))),
+  "3.5.2-b" = list(v = 4, e = list(
+    list(v = 2, m = "Esa es la energía de la silla. Réstale la del mínimo, -2."),
+    list(v = -4, m = "Resta en el otro orden: silla menos mínimo."))),
+  "3.5.2-d" = list(v = 0.12, e = list(
+    list(v = 0.24, m = "Falta el factor 1/2."),
+    list(v = 0.1, m = "Falta el término cruzado, 2 T_xy h k."),
+    list(v = 0.11, m = "El término cruzado aparece dos veces: 2 T_xy h k."))),
+  "3.5.2-c" = list(v = c(20, 10, 700), e = list(
     list(v = c(10, 20, 600), m = "Están invertidos: 2x + y = 50."),
     list(v = c(25, 20, 525), m = "Olvidaste el término -xy al derivar."))),
-  "3.4.4-a" = list(v = c(0.8, 0.2), e = list(
+  "3.5.4-a" = list(v = c(0.8, 0.2), e = list(
     list(v = c(0.2, 0.8), m = "Están invertidos: el método más preciso pesa más."),
     list(v = c(0.5, 0.5), m = "El promedio simple no aprovecha que un método es más preciso."),
     list(v = c(2, 1) / 3, m = "Usaste desviaciones. Los pesos van con el inverso de la varianza."))),
-  "3.4.4-b" = list(v = c(3, 6), e = list(
+  "3.5.4-b" = list(v = c(3, 6), e = list(
     list(v = c(6, 3), m = "Están invertidos: el exponente mayor es el de y."),
     list(v = c(4.5, 4.5), m = "Mitad y mitad solo sirve cuando los exponentes son iguales."))),
-  "3.4.4-c" = list(v = c(6, 4), e = list(
+  "3.5.4-c" = list(v = c(6, 4), e = list(
     list(v = c(20, 10) / 3, m = "Esa receta conserva la proporción, pero no minimiza la suma de cuadrados."),
     list(v = c(5, 5), m = "Cumple el total, pero se aleja más de la receta original."))),
-  "3.4.4-d" = list(v = 2, e = list(
+  "3.5.4-d" = list(v = 2, e = list(
     list(v = 1, m = "Ese es el valor en (1, 0). Hay otro candidato en el borde."),
     list(v = 0, m = "Ese es el mínimo, en el origen.")))
 )
