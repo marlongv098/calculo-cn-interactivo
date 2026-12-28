@@ -1,6 +1,6 @@
 ---
-title: "Apéndice E. Ejercicios de optimización con R"
-sidebar_label: E. Ejercicios de optimización
+title: "Apéndice E. Optimización"
+sidebar_label: E. Optimización
 description: Seis problemas aplicados de extremos relativos y multiplicadores de Lagrange para resolver con R.
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: "Apéndice C. Ejercicios de ecuaciones con R"
-sidebar_label: C. Ejercicios de ecuaciones
+title: "Apéndice C. Ecuaciones diferenciales"
+sidebar_label: C. Ecuaciones diferenciales
 description: Seis problemas aplicados de integrales y ecuaciones diferenciales para resolver con R.
 ---
 

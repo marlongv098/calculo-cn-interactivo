@@ -1,6 +1,6 @@
 ---
-title: "Apéndice D. Ejercicios de vectores y matrices con R"
-sidebar_label: D. Ejercicios de vectores y matrices
+title: "Apéndice D. Vectores y matrices"
+sidebar_label: D. Vectores y matrices
 description: Seis problemas aplicados de vectores, matrices y sistemas lineales para resolver con R.
 ---
 
