@@ -4,7 +4,7 @@ import { themes } from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 export default {
-  title: 'Cálculo para Ciencias Naturales',
+  title: 'Notas de clase Cálculo CN',
   tagline: 'Notas interactivas con R para química farmacéutica',
   favicon: 'img/icono.svg',
   url: 'https://marlongv098.github.io',
@@ -34,12 +34,19 @@ export default {
   themeConfig: {
     docs: { sidebar: { hideable: true } },
     navbar: {
-      title: 'Cálculo CN',
+      title: 'Notas de clase Cálculo CN',
       logo: { alt: '', src: 'img/icono.svg' },
       items: [
-        { to: '/capitulo-1/', label: 'Capítulo 1', position: 'left' },
-        { to: '/capitulo-2/', label: 'Capítulo 2', position: 'left' },
-        { to: '/capitulo-3/', label: 'Capítulo 3', position: 'left' },
+        {
+          type: 'dropdown',
+          label: 'Capítulos',
+          position: 'left',
+          items: [
+            { to: '/capitulo-1/', label: '1. Integrales y ecuaciones diferenciales' },
+            { to: '/capitulo-2/', label: '2. Vectores, matrices y sistemas' },
+            { to: '/capitulo-3/', label: '3. Funciones de varias variables' },
+          ],
+        },
         { to: '/apendices/r-basico/', label: 'R básico', position: 'left' },
         { href: 'https://github.com/marlongv098/calculo-cn-interactivo', label: 'GitHub', position: 'right' },
       ],

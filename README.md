@@ -1,4 +1,6 @@
-# Cálculo para Ciencias Naturales
+# Notas de clase Cálculo CN
+
+Autor: Marlon Gómez
 
 Notas interactivas con R para estudiantes de química farmacéutica.
 

@@ -397,4 +397,44 @@ const lagrange = {
   },
 };
 
-export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla, niveles, parciales, gradiente, trazas, galeria, familia, criticos, lagrange };
+const calibracion = {
+  titulo: 'Absorbancia de cinco patrones',
+  control: { etiqueta: 'Pendiente m', unidad: '', min: 0.035, max: 0.065, paso: 0.0025, inicial: 0.0425 },
+  dibujar(p, v) {
+    const xs = [2, 4, 6, 8, 10]; const ys = [0.11, 0.19, 0.32, 0.40, 0.51];
+    const [m, b] = [null, [0.035, 0.12], [0.0505, 0.003], [v ?? 0.0425, 0.003]][p] || [];
+    const base = { x: [0, 12], y: [0, 0.6], ejeX: 'Concentración (mg/L)', ejeY: 'Absorbancia', descripcion: 'Cinco patrones de calibración y una recta', puntos: xs.map((x, i) => ({ x, y: ys[i] })) };
+    if (p === 0) return { ...base, datos: [['Patrones', 5]] };
+    const f = (x) => m * x + b;
+    const E = xs.reduce((t, x, i) => t + (ys[i] - f(x)) ** 2, 0);
+    return { ...base, curvas: [{ f, nombre: 'Recta' }], errores: xs.map((x, i) => [x, ys[i], x, f(x)]), datos: [['m', String(m)], ['b', String(b)], ['E', E.toFixed(5)]] };
+  },
+};
+
+const region = {
+  titulo: 'Rendimiento y región segura',
+  control: { etiqueta: 'Ángulo', unidad: 'grados', min: -90, max: 180, paso: 5, inicial: 80 },
+  dibujar(p, v) {
+    const R = (x, y) => 70 + 10 * x + 3 * y - 4 * x * x - 3 * y * y + 2 * x * y;
+    // 79 − R = 4(u − w/4)² + 2.75 w², con u = x − 1.5 y w = y − 1.
+    const nivel = (r, extra) => ({ puntos: Array.from({ length: 91 }, (_, k) => {
+      const t = (k * PI) / 45; const w = sqrt((79 - r) / 2.75) * sin(t);
+      return [1.5 + (sqrt(79 - r) / 2) * cos(t) + w / 4, 1 + w];
+    }), ...extra });
+    const borde = { puntos: Array.from({ length: 73 }, (_, k) => [cos((k * PI) / 36), sin((k * PI) / 36)]), color: 'c2' };
+    let mejor = 0;
+    for (let a = 0; a < PI / 2; a += 0.0005) if (R(cos(a), sin(a)) > R(cos(mejor), sin(mejor))) mejor = a;
+    const a = v == null ? mejor : (v * PI) / 180;
+    const [x, y] = [cos(a), sin(a)];
+    const base = { x: [-1.9, 3.03], y: [-1.3, 1.7], ejeX: 'x (temperatura codificada)', ejeY: 'y (pH codificado)', descripcion: 'Curvas de nivel del rendimiento y círculo de la región segura' };
+    const libre = { x: 1.5, y: 1, texto: '79 %' };
+    const fondo = [78, 76, 72, 68].map((r) => nivel(r, { tenue: true }));
+    if (p === 0) return { ...base, trazos: [...fondo, borde], puntos: [libre], datos: [['Máximo libre', '79 %'], ['Distancia al centro', r2(sqrt(3.25))]] };
+    if (p === 1) return { ...base, trazos: [nivel(74), borde], puntos: [libre], datos: [['Curva', 'R = 74 %']] };
+    const [gx, gy] = [10 - 8 * x + 2 * y, 3 + 2 * x - 6 * y];
+    const g = Math.hypot(gx, gy);
+    return { ...base, trazos: [nivel(R(x, y)), borde], puntos: [libre, { x, y }], flechas: [{ de: [x, y], a: [x + (0.6 * gx) / g, y + (0.6 * gy) / g], texto: '∇R', punta: true }, { de: [0, 0], a: [x, y], color: 'c3' }], datos: [['(x, y)', `(${r2(x)}, ${r2(y)})`], ['Rendimiento', `${r2(R(x, y))} %`], ...(p === 3 ? [['Mejor posible', `${r2(R(cos(mejor), sin(mejor)))} %`]] : [])] };
+  },
+};
+
+export default { area, direcciones, enfriamiento, casos, oral, vectores, espectros, producto, rectas, gauss, mezcla, niveles, parciales, gradiente, trazas, galeria, familia, criticos, lagrange, calibracion, region };

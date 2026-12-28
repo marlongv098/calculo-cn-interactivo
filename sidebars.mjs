@@ -41,7 +41,12 @@ export default {
           label: '3.4 Optimización',
           collapsed: false,
           link: { type: 'doc', id: 'capitulo-3/optimizacion/index' },
-          items: ['capitulo-3/optimizacion/extremos-relativos', 'capitulo-3/optimizacion/multiplicadores-lagrange'],
+          items: [
+            'capitulo-3/optimizacion/extremos-relativos',
+            'capitulo-3/optimizacion/aplicaciones-extremos-relativos',
+            'capitulo-3/optimizacion/multiplicadores-lagrange',
+            'capitulo-3/optimizacion/aplicaciones-lagrange',
+          ],
         },
       ],
     },

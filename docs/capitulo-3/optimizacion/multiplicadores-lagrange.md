@@ -1,7 +1,7 @@
 ---
-title: "3.4.2 Multiplicadores de Lagrange"
-sidebar_label: "3.4.2 Multiplicadores de Lagrange"
-description: Optimización con restricciones, interpretación del multiplicador y aplicaciones, con R.
+title: "3.4.3 Multiplicadores de Lagrange"
+sidebar_label: "3.4.3 Multiplicadores de Lagrange"
+description: Optimización con restricciones, significado del multiplicador y ejemplos, con R.
 ---
 
 Dos fármacos se potencian entre sí. En un modelo sencillo, el efecto de combinar $x$ mg del primero y $y$ mg del segundo es $E(x,y) = xy$. El segundo es el doble de tóxico, y la carga total está limitada: $x + 2y = 20$. ¿Qué combinación da el mayor efecto?
@@ -108,30 +108,7 @@ points(r, area(r), pch = 19, cex = 1.6, col = "#b4570b")
 
 **Interpreta:** la curva es casi plana cerca del mínimo. ¿Qué libertad le da eso a quien diseña el envase?
 
-### Ejemplo 3. Combinar tres mediciones
-
-Tres equipos miden la misma concentración con varianzas 1, 2 y 3. Se busca el promedio ponderado con la menor varianza. Si los errores son independientes, hay que minimizar
-
-$$
-f(w_1,w_2,w_3) = w_1^2 + 2w_2^2 + 3w_3^2 \quad\text{con}\quad w_1+w_2+w_3 = 1.
-$$
-
-Las condiciones $2w_1 = \lambda$, $4w_2 = \lambda$, $6w_3 = \lambda$ y la restricción forman un sistema lineal de cuatro ecuaciones:
-
-```r
-varianzas <- c(1, 2, 3)
-M <- rbind(cbind(diag(2 * varianzas), -1),
-           c(1, 1, 1, 0))
-sol <- solve(M, c(0, 0, 0, 1))
-w <- sol[1:3]
-
-round(c(w = w, lambda = sol[4]), 4)
-c(varianza_optima = sum(w^2 * varianzas), promedio_simple = sum(varianzas) / 9)
-```
-
-Los pesos resultan $\frac{6}{11}, \frac{3}{11}, \frac{2}{11}$: **inversamente proporcionales a la varianza**. El equipo más preciso cuenta más, pero ninguno se descarta.
-
-### Ejemplo 4. Un máximo y un mínimo a la vez
+### Ejemplo 3. Un máximo y un mínimo a la vez
 
 Volvamos al disco de 3.4: los extremos de $x+y$ sobre el borde $x^2+y^2 = 1$ cumplen $1 = 2\lambda x$ y $1 = 2\lambda y$, de donde $x = y$ y $x = \pm\frac{1}{\sqrt2}$.
 
@@ -139,6 +116,8 @@ Volvamos al disco de 3.4: los extremos de $x+y$ sobre el borde $x^2+y^2 = 1$ cum
 - En $\left(-\frac{1}{\sqrt2},-\frac{1}{\sqrt2}\right)$: $x+y = -\sqrt2$, el mínimo.
 
 El método entrega candidatos. **Compararlos es tu trabajo.**
+
+Las aplicaciones con dos restricciones y con regiones completas están en [3.4.4](aplicaciones-lagrange.md).
 
 :::warning Errores frecuentes
 - **Olvidar la restricción.** Sin ella sobran incógnitas.
@@ -156,14 +135,14 @@ El método entrega candidatos. **Compararlos es tu trabajo.**
 
 ```r
 respuesta <- c(NA, NA)
-comprobar("3.4.2-a", respuesta)
+comprobar("3.4.3-a", respuesta)
 ```
 
 **2.** ¿Cuál es el valor máximo de $3x+4y$ sobre el círculo $x^2+y^2 = 25$?
 
 ```r
 respuesta <- NA
-comprobar("3.4.2-b", respuesta)
+comprobar("3.4.3-b", respuesta)
 ```
 
 ### Ampliación
@@ -172,26 +151,12 @@ comprobar("3.4.2-b", respuesta)
 
 ```r
 respuesta <- NA
-comprobar("3.4.2-c", respuesta)
+comprobar("3.4.3-c", respuesta)
 ```
-
-**4.** Dos métodos miden la misma concentración con varianzas 1 y 4. ¿Qué pesos, que sumen 1, dan la menor varianza?
-
-```r
-respuesta <- c(NA, NA)
-comprobar("3.4.2-d", respuesta)
-```
-
-<details>
-<summary>Pista</summary>
-
-De $2w_1 = \lambda$ y $8w_2 = \lambda$ sale $w_1 = 4w_2$.
-
-</details>
 
 ### Reto
 
-**5.** Halla el punto del plano $x+2y+2z = 9$ más cercano al origen. Minimiza el cuadrado de la distancia. ¿Qué relación tiene la respuesta con el vector $(1,2,2)$?
+**4.** Halla el punto del plano $x+2y+2z = 9$ más cercano al origen. Minimiza el cuadrado de la distancia. ¿Qué relación tiene la respuesta con el vector $(1,2,2)$?
 
 <details>
 <summary>Verifica</summary>

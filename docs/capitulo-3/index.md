@@ -14,7 +14,9 @@ La dosis de una quimioterapia depende del peso **y** de la estatura. El rendimie
 | [3.3 Cuádricas y aplicaciones](cuadricas.md) | ¿Qué forma tiene una superficie de segundo grado? |
 | [3.4 Optimización](optimizacion/index.md) | ¿Cuál es la mejor combinación? |
 | [3.4.1 Extremos relativos](optimizacion/extremos-relativos.md) | ¿Qué temperatura y qué pH dan el mayor rendimiento? |
-| [3.4.2 Multiplicadores de Lagrange](optimizacion/multiplicadores-lagrange.md) | ¿Y si además hay que respetar un límite? |
+| [3.4.2 Aplicaciones de extremos relativos](optimizacion/aplicaciones-extremos-relativos.md) | ¿Cómo se ajusta una recta o se diseña un empaque? |
+| [3.4.3 Multiplicadores de Lagrange](optimizacion/multiplicadores-lagrange.md) | ¿Y si además hay que respetar un límite? |
+| [3.4.4 Aplicaciones de Lagrange](optimizacion/aplicaciones-lagrange.md) | ¿Cómo se reparte un presupuesto o se corrige una mezcla? |
 
 ## Qué vas a lograr
 

@@ -1,10 +1,12 @@
 ---
 id: intro
 slug: /
-title: Cálculo para Ciencias Naturales
+title: Notas de clase Cálculo CN
 sidebar_label: Introducción
 description: Notas interactivas de cálculo y ecuaciones diferenciales con R para estudiantes de química farmacéutica.
 ---
+
+**Marlon Gómez**
 
 Un paciente recibe 500 mg de un antibiótico por vía oral. ¿Cuánto fármaco habrá en su sangre dentro de tres horas? ¿Cuándo llegará al máximo? ¿Cada cuánto hay que repetir la dosis?
 

@@ -1,7 +1,7 @@
 ---
 title: "3.4.1 Extremos relativos de funciones"
 sidebar_label: "3.4.1 Extremos relativos"
-description: Puntos críticos, criterio de la segunda derivada, superficie de respuesta y mínimos cuadrados, con R.
+description: Puntos críticos, criterio de la segunda derivada y superficie de respuesta, con R.
 ---
 
 El rendimiento de una síntesis depende de la temperatura y del pH. El laboratorio hizo varios ensayos y ajustó una fórmula. ¿En qué condiciones conviene trabajar?
@@ -118,35 +118,7 @@ points(60 + 10 * optimo[1], 7 + optimo[2], pch = 19, cex = 1.6, col = "#b4570b")
 
 **Interpreta:** ¿en qué dirección puedes alejarte del óptimo perdiendo menos rendimiento? Las curvas de nivel lo muestran.
 
-## Aplicación: la recta de calibración
-
-Para medir una concentración se prepara una curva de calibración: patrones conocidos $x_i$ y sus absorbancias $y_i$. La mejor recta $y = mx + b$ es la que minimiza la suma de los errores al cuadrado, una función de **dos** variables, $m$ y $b$:
-
-$$
-E(m,b) = \sum_{i=1}^n (y_i - mx_i - b)^2.
-$$
-
-Al igualar a cero $E_m$ y $E_b$ resulta un sistema lineal:
-
-$$
-\begin{pmatrix}\sum x_i^2 & \sum x_i\\ \sum x_i & n\end{pmatrix}
-\begin{pmatrix}m\\b\end{pmatrix} =
-\begin{pmatrix}\sum x_iy_i\\ \sum y_i\end{pmatrix}.
-$$
-
-```r
-x <- c(2, 4, 6, 8, 10)                         # mg/L
-y <- c(0.11, 0.19, 0.32, 0.40, 0.51)           # absorbancia
-
-N <- matrix(c(sum(x^2), sum(x), sum(x), length(x)), 2)
-recta <- setNames(solve(N, c(sum(x * y), sum(y))), c("m", "b"))
-recta
-coef(lm(y ~ x))                                # la función de R llega a lo mismo
-
-unname((0.36 - recta["b"]) / recta["m"])       # muestra con absorbancia 0.36, en mg/L
-```
-
-**Interpreta:** ¿por qué se elevan al cuadrado los errores en lugar de solo sumarlos?
+Hay más problemas de este tipo en [3.4.2](aplicaciones-extremos-relativos.md).
 
 :::warning Errores frecuentes
 - **Detenerse en el gradiente cero.** Falta clasificar.

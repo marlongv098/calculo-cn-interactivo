@@ -130,19 +130,37 @@
     list(v = c(2, 2, 4), m = "El punto es correcto. Vuelve a evaluar f: 8 + 4 - 8 - 8."))),
   "3.4.1-d" = list(v = c(20, 20, 10), e = list(
     list(v = rep(4000^(1 / 3), 3), m = "El cubo es óptimo con tapa. Esta bandeja no la tiene."))),
-  "3.4.2-a" = list(v = c(2, 6), e = list(
+  "3.4.3-a" = list(v = c(2, 6), e = list(
     list(v = c(6, 2), m = "Están invertidos: primero x, luego y."),
     list(v = c(3, 3), m = "Cumple la restricción, pero no maximiza. Usa y = 3 lambda, x = lambda."))),
-  "3.4.2-b" = list(v = 25, e = list(
+  "3.4.3-b" = list(v = 25, e = list(
     list(v = -25, m = "Ese es el mínimo."),
     list(v = 7, m = "El punto (1, 1) no está en el círculo."))),
-  "3.4.2-c" = list(v = (500 / pi)^(1 / 3), e = list(
+  "3.4.3-c" = list(v = (500 / pi)^(1 / 3), e = list(
     list(v = (1000 / pi)^(1 / 3), m = "Ese es el óptimo de un frasco sin tapa. Aquí h = 2r."),
     list(v = 2 * (500 / pi)^(1 / 3), m = "Ese es el diámetro."))),
-  "3.4.2-d" = list(v = c(0.8, 0.2), e = list(
+  "3.4.2-a" = list(v = c(2, 2), e = list(
+    list(v = c(6, 6), m = "Esas son las sumas. Falta dividir entre 3."),
+    list(v = c(2, 3), m = "Ese es el centro del rectángulo que las contiene, no el promedio."))),
+  "3.4.2-b" = list(v = c(1.5, 1 / 3), e = list(
+    list(v = c(1 / 3, 1.5), m = "Están invertidos: primero m, luego b."),
+    list(v = c(1.5, 0.5), m = "Esa recta pasa por el primero y el último punto. Usa los tres."))),
+  "3.4.2-c" = list(v = c(20, 10, 700), e = list(
+    list(v = c(10, 20, 600), m = "Están invertidos: 2x + y = 50."),
+    list(v = c(25, 20, 525), m = "Olvidaste el término -xy al derivar."))),
+  "3.4.4-a" = list(v = c(0.8, 0.2), e = list(
     list(v = c(0.2, 0.8), m = "Están invertidos: el método más preciso pesa más."),
     list(v = c(0.5, 0.5), m = "El promedio simple no aprovecha que un método es más preciso."),
-    list(v = c(2, 1) / 3, m = "Usaste desviaciones. Los pesos van con el inverso de la varianza.")))
+    list(v = c(2, 1) / 3, m = "Usaste desviaciones. Los pesos van con el inverso de la varianza."))),
+  "3.4.4-b" = list(v = c(3, 6), e = list(
+    list(v = c(6, 3), m = "Están invertidos: el exponente mayor es el de y."),
+    list(v = c(4.5, 4.5), m = "Mitad y mitad solo sirve cuando los exponentes son iguales."))),
+  "3.4.4-c" = list(v = c(6, 4), e = list(
+    list(v = c(20, 10) / 3, m = "Esa receta conserva la proporción, pero no minimiza la suma de cuadrados."),
+    list(v = c(5, 5), m = "Cumple el total, pero se aleja más de la receta original."))),
+  "3.4.4-d" = list(v = 2, e = list(
+    list(v = 1, m = "Ese es el valor en (1, 0). Hay otro candidato en el borde."),
+    list(v = 0, m = "Ese es el mínimo, en el origen.")))
 )
 
 comprobar <- function(id, valor, tol = 0.005) {

@@ -5,7 +5,7 @@ const W = 560;
 const H = 360;
 const M = { i: 54, d: 16, a: 16, b: 46 };
 
-export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], flechas = [], trazos = [], descripcion }) {
+export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barras = [], segmentos = [], puntos = [], rectas = [], flechas = [], trazos = [], errores = [], descripcion }) {
   const px = (v) => M.i + ((v - x[0]) / (x[1] - x[0])) * (W - M.i - M.d);
   const py = (v) => H - M.b - ((v - y[0]) / (y[1] - y[0])) * (H - M.a - M.b);
   const f2 = (n) => n.toFixed(1);
@@ -41,6 +41,7 @@ export default function Figura({ x, y, ejeX, ejeY, curvas = [], areas = [], barr
             ? <line key={k} className="guia" x1={M.i} x2={W - M.d} y1={py(r.y)} y2={py(r.y)} />
             : <line key={k} className="guia" x1={px(r.x)} x2={px(r.x)} y1={M.a} y2={H - M.b} />))}
           {segmentos.map((s, k) => <line key={k} className="pendiente" x1={px(s[0])} y1={py(s[1])} x2={px(s[2])} y2={py(s[3])} />)}
+          {errores.map((s, k) => <line key={k} className="error" x1={px(s[0])} y1={py(s[1])} x2={px(s[2])} y2={py(s[3])} />)}
           {trazos.map((c, k) => <path key={k} className={`curva ${c.color || 'c1'} ${c.tenue ? 'tenue' : ''}`} d={trazo(c.puntos)} />)}
           {curvas.map((c, k) => <path key={k} className={`curva ${c.color || 'c1'} ${c.tenue ? 'tenue' : ''}`} d={trazo(muestra(c.f, c.de, c.hasta))} />)}
         </g>

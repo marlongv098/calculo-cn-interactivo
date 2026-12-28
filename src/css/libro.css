@@ -125,6 +125,7 @@ ol.recorrido-linea > li { flex: 1; margin: 0; position: relative; }
 .figura .punto { stroke: var(--libro-panel); stroke-width: 2; fill: var(--libro-c2); }
 .figura .barra { fill: var(--libro-c2); fill-opacity: 0.25; stroke: var(--libro-c2); stroke-width: 1; }
 .figura .pendiente { stroke: var(--libro-suave); stroke-width: 1.4; opacity: 0.65; }
+.figura .error { stroke: var(--libro-c2); stroke-width: 3; }
 .figura .guia { stroke: var(--libro-suave); stroke-dasharray: 3 4; }
 .figura figcaption { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.88rem; color: var(--libro-suave); padding-left: 0.5rem; }
 .figura figcaption i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--libro-c1); vertical-align: middle; margin-right: 0.4rem; }

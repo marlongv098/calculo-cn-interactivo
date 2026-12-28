@@ -2,7 +2,7 @@
   "name": "calculo-cn-interactivo",
   "version": "0.1.0",
   "private": true,
-  "description": "Notas interactivas de Cálculo para Ciencias Naturales, con R ejecutable en el navegador",
+  "description": "Notas de clase Cálculo CN, con R ejecutable en el navegador",
   "scripts": {
     "preparar": "node scripts/copiar-webr.mjs",
     "start": "npm run preparar && docusaurus start",
