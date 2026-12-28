@@ -177,7 +177,65 @@
     list(v = c(5, 5), m = "Cumple el total, pero se aleja más de la receta original."))),
   "3.5.4-d" = list(v = 2, e = list(
     list(v = 1, m = "Ese es el valor en (1, 0). Hay otro candidato en el borde."),
-    list(v = 0, m = "Ese es el mínimo, en el origen.")))
+    list(v = 0, m = "Ese es el mínimo, en el origen."))),
+  "C.1" = list(v = 45.5 + 37.3 + 56.1 + 37.6 + 25.2 + 29.2 + 4.5 / 0.2, e = list(
+    list(v = 230.9, m = "Falta la cola: el área desde la hora 12 en adelante."))),
+  "C.2" = list(v = 15 * log2(68 / 8), e = list(
+    list(v = 15 * log2(90 / 30), m = "Falta restar la temperatura del cuarto."),
+    list(v = 15 * 60 / 34, m = "El enfriamiento no es lineal: cada vez es más lento."))),
+  "C.3" = list(v = 20 * (1 - (100 / 160)^2.5), e = list(
+    list(v = 20 * (1 - (100 / 160)^2.5) * 160, m = "Esos son los gramos. Divide entre el volumen."),
+    list(v = 100 * 30 / 160, m = "Falta restar el soluto que sale."))),
+  "C.4" = list(v = (35 + 5 * log(8)) / 10, e = list(
+    list(v = -(35 + 5 * log(8)) / 10, m = "El tiempo es positivo. Revisa el orden de los límites."),
+    list(v = 3.5, m = "Supusiste que la enzima siempre está saturada."),
+    list(v = log(8) / 2, m = "Supusiste una eliminación de primer orden."))),
+  "C.5" = list(v = local({
+      f <- function(t) 12 * (exp(-0.2 * t) / (1 - exp(-1.6)) - exp(-1.2 * t) / (1 - exp(-9.6)))
+      c(optimize(f, c(0, 8), maximum = TRUE, tol = 1e-9)$objective, f(8))
+    }), e = list(
+    list(v = c(12 * (6^-0.2 - 6^-1.2), 12 * (exp(-1.6) - exp(-9.6))), m = "Esos valores son de la primera toma. Falta sumar las anteriores."))),
+  "C.6" = list(v = 4 * log(50) / sqrt(pi^2 + log(50)^2), e = list(
+    list(v = 4, m = "El crítico es el más rápido sin oscilar. Aquí se tolera una oscilación de 0.1 mm."))),
+  "D.1" = list(v = c(390, 440, 31, 37150), e = list(
+    list(v = c(384, 356, 295, 49030), m = "Usaste la matriz transpuesta. Cada fila de G es un ingrediente."))),
+  "D.2" = list(v = 50 * log10(100 / sqrt(1 + c(126, 498) / 4)), e = list(
+    list(v = 50 * log(100 / sqrt(1 + c(126, 498) / 4)), m = "Usaste logaritmo natural. Aquí es log10()."),
+    list(v = 50 * log10(100 / sqrt(1 + c(126, 498))), m = "Falta dividir entre n = 4."))),
+  "D.3" = list(v = c(0.6155, 0.4555, 0.7075) / sqrt(0.3534 * c(1.115, 1.125, 1.4175)), e = list(
+    list(v = c(0.6155, 0.4555, 0.7075), m = "Esos son los productos punto. Falta dividir entre las normas."))),
+  "D.4" = list(v = c(8, 5, 4), e = list(
+    list(v = solve(t(matrix(c(0.066, 0.020, 0.010, 0.025, 0.050, 0.015, 0.008, 0.030, 0.060), 3, byrow = TRUE)), c(0.668, 0.510, 0.454)),
+         m = "La matriz quedó transpuesta. Usa byrow = TRUE."))),
+  "D.5" = list(v = c(3.5, 10), e = list(
+    list(v = c(3.2, 8.4), m = "Ese rango es para 1.8 % de lubricante. Aquí es 2 %."),
+    list(v = c(2, 10), m = "Con esos extremos no se cumple el 2 % de lubricante."))),
+  "D.6" = list(v = c(0.5, 0.25, 0.25), e = list(
+    list(v = c(1, 1, 1) / 3, m = "Cada columna de P suma 1, pero los estados no se reparten por igual."))),
+  "E.1" = list(v = c(90, 4, 81), e = list(
+    list(v = c(2, 1, 81), m = "Esas son las variables codificadas. Pásalas a °C y horas."))),
+  "E.2" = list(v = c(10, 10, 20, 1200), e = list(
+    list(v = c(2000^(1 / 3), 2000^(1 / 3), 2000^(1 / 3), 8 * 2000^(2 / 3)), m = "El cubo solo es óptimo si todo el cartón cuesta igual."))),
+  "E.3" = list(v = local({
+      x <- sort(Re(polyroot(c(1, -9, 0, 4)))); e <- x^4 - 4.5 * x^2 + x
+      e[2] - e[1]
+    }), e = list(
+    list(v = local({
+      x <- sort(Re(polyroot(c(1, -9, 0, 4)))); e <- x^4 - 4.5 * x^2 + x
+      e[2] - e[3]
+    }), m = "Esa es la barrera desde la forma menos estable."))),
+  "E.4" = list(v = c(72, 4) / 7, e = list(
+    list(v = c(10.2, 7 / 9), m = "Ese es el promedio simple."),
+    list(v = c(70.2 / 7, 73 / 49), m = "Los pesos van con el inverso de la varianza, no con la varianza."))),
+  "E.5" = list(v = local({
+      f <- function(a) { x <- sqrt(2) * cos(a); y <- sqrt(2) * sin(a); 70 + 9 * x + 4 * y - 2 * x^2 - y^2 - x * y }
+      a <- optimize(f, c(0, pi / 2), maximum = TRUE, tol = 1e-9)$maximum
+      c(sqrt(2) * cos(a), sqrt(2) * sin(a), f(a))
+    }), e = list(
+    list(v = c(2, 1, 81), m = "Ese punto está fuera de la región: 4 + 1 es mayor que 2."),
+    list(v = c(1, 1, 79), m = "Está en el borde, pero no es el mejor. Prueba otros ángulos."))),
+  "E.6" = list(v = local({ r <- (500 / (8 * pi - 8 * pi / 3))^(1 / 3); c(r, 4 * r) }), e = list(
+    list(v = c((375 / pi)^(1 / 3), 0), m = "Esa es la esfera: el óptimo cuando todo cuesta igual.")))
 )
 
 comprobar <- function(id, valor, tol = 0.005) {

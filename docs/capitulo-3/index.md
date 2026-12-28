@@ -30,3 +30,7 @@ La dosis de una quimioterapia depende del peso **y** de la estatura. El rendimie
 ## Qué necesitas de antes
 
 Las derivadas de una variable, el [producto punto](../capitulo-2/vectores.md#producto-punto) y la solución de [sistemas lineales](../capitulo-2/sistemas-gauss-jordan.md).
+
+## Más práctica
+
+Al terminar el capítulo, resuelve los problemas aplicados del [Apéndice E](../apendices/ejercicios-optimizacion.md).

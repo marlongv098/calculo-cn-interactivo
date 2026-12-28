@@ -51,6 +51,16 @@ export default {
         },
       ],
     },
-    { type: 'category', label: 'Apéndices', items: ['apendices/r-basico', 'apendices/funciones-en-r'] },
+    {
+      type: 'category',
+      label: 'Apéndices',
+      items: [
+        'apendices/r-basico',
+        'apendices/funciones-en-r',
+        'apendices/ejercicios-ecuaciones',
+        'apendices/ejercicios-vectores-matrices',
+        'apendices/ejercicios-optimizacion',
+      ],
+    },
   ],
 };

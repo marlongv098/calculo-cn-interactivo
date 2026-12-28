@@ -26,3 +26,7 @@ En el capítulo 1 seguiste **una** cantidad en el tiempo. En la práctica casi n
 ## Cómo escribimos
 
 Los vectores van en negrita, $\mathbf{u}$. Las matrices van en mayúscula, $A$. La entrada $a_{ij}$ está en la **fila** $i$ y la **columna** $j$, siempre en ese orden.
+
+## Más práctica
+
+Al terminar el capítulo, resuelve los problemas aplicados del [Apéndice D](../apendices/ejercicios-vectores-matrices.md).

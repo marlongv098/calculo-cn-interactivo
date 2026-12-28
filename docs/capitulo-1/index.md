@@ -26,3 +26,7 @@ Vas a encontrar varias veces la eliminación de un fármaco con concentración i
 - **Reto:** combina ideas y no tiene una ruta única.
 
 Los ejercicios con la función `comprobar()` te dicen si acertaste y, cuando reconocen el error, qué revisar.
+
+## Más práctica
+
+Al terminar el capítulo, resuelve los problemas aplicados del [Apéndice C](../apendices/ejercicios-ecuaciones.md).
